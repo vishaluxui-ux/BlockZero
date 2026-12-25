@@ -1,9 +1,10 @@
-/* The BlockZero world (hills, town, river, new district, heritage quarter, beach and sea): where each asset stands, which layer it is drawn in, and the traffic and people moving between layers. */
+/* The BlockZero world (hills, town, river, new district, heritage quarter, land for sale, beach and sea): where each asset stands, which layer it is drawn in, and the traffic and people moving between layers. */
 (function (root) {
-const node = typeof module !== 'undefined', T = node ? require('./town.js') : root.Town, W = node ? require('./world.js') : root.World, D = node ? require('./sacred.js') : root.Sacred, C = node ? require('./chibi.js') : root.Chibi, { iso, L } = node ? require('./room.js') : root.Room;
+const node = typeof module !== 'undefined', T = node ? require('./town.js') : root.Town, W = node ? require('./world.js') : root.World, D = node ? require('./sacred.js') : root.Sacred, Land = node ? require('./land.js') : root.Land, C = node ? require('./chibi.js') : root.Chibi, { iso, L } = node ? require('./room.js') : root.Room;
 const { place, art: a } = T, w = W.art, { GRASS, SAND, SEA, DEEP, EARTH } = W.C;
-/* world edges, the pavement line of the town, the waterline and the river strip */
-const X1 = 120, Y0 = -20, YT = 34.8, YS = 39.8, Y1 = 58, RV = [34.4, 40.9], RX = [[15.2, 19.2], [57, 61]], RY = [[8.4, 12.4], [22.4, 26.4]];
+/* world edges, the pavement line of the town, the waterline and the river strip; X1 moves right as the city grows into districts of land (from XL on) */
+const XL = Land.X0, ZW = Land.ZW; let city = Land.cityNew(), X1 = XL + ZW;
+const Y0 = -20, YT = 34.8, YS = 39.8, Y1 = 58, RV = [34.4, 40.9], RX = [[15.2, 19.2], [57, 61]], RY = [[8.4, 12.4], [22.4, 26.4]];
 const LOTS = [
   ['office', 1, 1.6, 1], ['theatre', 7.4, .6, 1], ['factory', 21, 1.6, 1], ['flats', 29.7, 1.6, 1],
   ['park', .4, 13.6, 2], ['coffee', 9.2, 16.6, 2], ['bakery', 21.2, 16.6, 2], ['toys', 28.4, 16.6, 2],
@@ -39,6 +40,13 @@ ROWS[1].push(tree('blossom', 95, .8), tree('oak', 95, 5.4), tree('maple', 101.6,
 ROWS[2].push(tree('poplar', 78.6, 14), tree('poplar', 78.6, 19));
 ROWS[3].push(tree('oak', 80.4, 31.8), tree('blossom', 85.6, 28), tree('oak', 86, 32), tree('blossom', 92.6, 28), tree('maple', 92.6, 32), tree('oak', 99.4, 28), tree('blossom', 104.6, 32), tree('maple', 106, 28.4), tree('oak', 110, 31.6), tree('blossom', 113, 28.2), tree('maple', 117.6, 31.4), put(108, 29.8, () => D.plaza(0, 0, 2.4, 2.4) + D.pennant(1.2, 1.2, 0, '#e59a5c', 2)));
 ROWS[4].push(palm(80.6, 36.4), palm(86, 37.2, .9), palm(94, 36, .95), palm(103, 37, .9), palm(110, 36.2), palm(117, 37, .9), put(90, 35.4, () => w.hut(0, 0, '#eec27e')), put(98, 37.4, () => w.towel(0, 0, '#a9b98a') + w.parasol(-.3, .4, '#7fa3bf')));
+/* trees, palms and the land office around the plots of district z */
+const around = (z, n) => { const x = XL + z * ZW, t = (k, a, y) => tree(k, x + a, y), m = z % 2; return {
+  0: [...[[1, -18.4], [5, -16.6], [9, -18.6], [13, -16.4], [17.4, -18], [21.6, -15.8]].map((p, i) => pine(x + p[0], p[1], .85 + (i + z) % 3 * .12)), t('oak', 14.8, -3.4), t('blossom', m ? 8.2 : 15, -7.6)],
+  1: [], 2: [t('maple', 11.4 + (m ? .2 : 0), 14), t('oak', 11.5, 18)], 3: [t('blossom', 7.5, 28.6), t('maple', 15.3, 31.6), t('oak', 23.2, 29)],
+  4: [palm(x + (m ? 1 : 10.4), 36), palm(x + (m ? 12 : 21.6), 36.8, .9), ...(z ? [put(x + 4, 35.3, () => w.hut(0, 0, '#d98d94')), put(x + 6.4, 35.3, () => w.hut(0, 0, '#8dbdb8')), put(x + 5, 37.6, () => w.towel(0, 0, '#a9b98a') + w.parasol(-.3, .4, '#eec27e'))] : [put(x + 13.4, 35.2, () => Land.office()), put(x + 18.2, 35.6, () => T.A['sign-soon'].draw())])]
+}[n]; };
+const lots = () => Land.plots(city);
 const at = (x, y, f) => [x, y, f], one = f => () => f(.2, .1);
 const PROPS = {
   a: [at(.6, 8, one(a.lamp)), at(3, 7.9, one(a.post)), at(6.6, 8, one(a.lamp)), at(12.6, 8, one(a.lamp)), at(14.7, 7.9, one(a.signal)), at(20, 8, one(a.lamp)), at(23, 7.95, () => a.bike(.6, .1)), at(27, 8, one(a.lamp)), at(29, 7.9, one(a.bin)), at(33.4, 8, one(a.lamp)), put(34.4, 8.4, () => w.railL(0, 6.5, .05, 0, 40, '#f8f0e2')), at(43, 8, one(a.lamp)), at(49.6, 8, one(a.lamp)), at(56.5, 7.9, one(a.signal)), at(64, 8, one(a.lamp)), at(71, 8, one(a.lamp)), at(74, 7.9, one(a.bin))],
@@ -48,6 +56,7 @@ const PROPS = {
   e: [at(.5, 34.3, one(a.lamp)), at(8, 34.25, one(a.lamp)), at(14.5, 34.3, one(a.lamp)), at(20.2, 34.3, one(a.lamp)), at(28, 34.3, one(a.lamp)), at(43, 34.3, one(a.lamp)), at(50, 34.3, one(a.lamp)), at(64, 34.3, one(a.lamp)), at(72, 34.3, one(a.lamp))]
 };
 for (const [n, y] of [['a', 8], ['b', 12.5], ['c', 22], ['d', 26.5], ['e', 34.3]]) PROPS[n].push(...[79, 90, 98.7, 108.6, 118.8].map(x => at(x, y, one(a.lamp))));
+const lampsAt = n => ({ a: 8, b: 12.5, c: 22, d: 26.5, e: 34.3 })[n], ownLamps = n => Array.from({ length: city.zones }, (_, z) => [8, 16, 23.8].map(x => at(XL + z * ZW + x, lampsAt(n), one(a.lamp)))).flat();
 function ground() {
   const { pave, dash, zebra, kerb, flat, FT, FL, FR, face, line, ROAD } = a, blocks = [], edge = '#4b3832';
   const xs = [[-.4, RX[0][0]], [RX[0][1], RV[0]], [RV[1], RX[1][0]], [RX[1][1], X1]], ys = [[-.4, RY[0][0]], [RY[0][1], RY[1][0]], [RY[1][1], YT]];
@@ -55,17 +64,17 @@ function ground() {
   /* the sides of the slab, then hills, streets, sand and sea */
   let s = face(FL(-.4, X1, -44, 0, Y1), '#4f86a8', { w: 3 }) + [[Y0, -.4, EARTH], [-.4, YT, '#cdbfb8'], [YT, YS, '#d8bf92'], [YS, 50, '#7db4c0'], [50, Y1, '#4f86a8']].map(q => flat(FR(q[0], q[1], -44, 0, X1), a.dk(q[2], .2))).join('') + line(L([X1, Y0, 0], [X1, Y0, -44], [X1, Y1, -44], [X1, Y1, 0]), edge, 3);
   s += flat(FT(-.4, Y0, X1, 0), GRASS) + flat(FT(-.4, -.4, X1, YT), ROAD) + flat(FT(-.4, YT, X1, Y1), SAND) + flat(FT(RV[0], -.4, RV[1], YT), GRASS);
-  s += w.grassMarks(-.4, Y0, X1, 19.4, 185) + w.grassMarks(34.4, 0, 1.2, 34, 12) + w.grassMarks(39.8, 0, 1.1, 34, 12);
+  s += w.grassMarks(-.4, Y0, X1, 19.4, Math.round(X1 * 1.55)) + w.grassMarks(34.4, 0, 1.2, 34, 12) + w.grassMarks(39.8, 0, 1.1, 34, 12);
   const N = 110, len = YS + 1 - Y0, side = x => Array.from({ length: N + 1 }, (_, i) => { const y = Y0 + len * i / N; return [x + Math.sin((y + 14) * .52) * .22, y]; });
   s += w.stream(side(35.9), side(39.5), Array.from({ length: 38 }, (_, i) => a.g(37.7 + (w.rnd(i + 3) - .5) * 1.8, Y0 + .8 + i * 1.58, 0, line('M20 -10Q8 -8 0 0T-20 10', '#ffffff', 3.4))).join(''));
-  s += w.shore(-.4, X1, YS, Y1, 1) + flat(w.pathOf([...w.coast(-.4, X1, 50, .5, 2, 140), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', '#74aec5') + flat(w.pathOf([...w.coast(-.4, X1, 52, .5, 4, 140), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', DEEP);
-  s += w.wavelets(0, 42, X1 - 1, 8, 92) + w.wavelets(0, 52, X1 - 1, 5.6, 70, '#9cc9dc', 1.2);
+  s += w.shore(-.4, X1, YS, Y1, 1) + flat(w.pathOf([...w.coast(-.4, X1, 50, .5, 2, Math.round(X1 * 1.17)), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', '#74aec5') + flat(w.pathOf([...w.coast(-.4, X1, 52, .5, 4, Math.round(X1 * 1.17)), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', DEEP);
+  s += w.wavelets(0, 42, X1 - 1, 8, Math.round(X1 * .77)) + w.wavelets(0, 52, X1 - 1, 5.6, Math.round(X1 * .58), '#9cc9dc', 1.2);
   /* roads over the river, through the hills and out across the sea */
   for (const [y0, y1] of RY) s += flat(FL(RV[0], RV[1], -16, 0, y1), '#8d8390') + face(FT(RV[0], y0, RV[1], y1), ROAD);
   for (const [x0, x1] of RX) { s += face(FT(x0, Y0, x1, -.4), ROAD) + face(FT(x0, YT, x1, YS - .4), ROAD); }
   s += blocks.map(b => pave(...b)).join('');
   /* lawns behind the shops and around the homes */
-  s += [[9, 13.9, 14, 16.3], [20.6, 13.9, 34.2, 16.3], [27.6, .2, 29.4, 6.4], [27.5, 28, 29, 33], [50.6, 13.2, 56.8, 15.4], [61.3, .1, 77.6, 1.7], [48.2, 28, 50, 33.4], [68.8, 28.2, 70.6, 33.4], [94.6, .3, 119.5, 7.4], [80.2, 27.6, 119.5, 33.6]].map(b => flat(FT(...b), GRASS)).join('');
+  s += [[9, 13.9, 14, 16.3], [20.6, 13.9, 34.2, 16.3], [27.6, .2, 29.4, 6.4], [27.5, 28, 29, 33], [50.6, 13.2, 56.8, 15.4], [61.3, .1, 77.6, 1.7], [48.2, 28, 50, 33.4], [68.8, 28.2, 70.6, 33.4], [94.6, .3, 119.5, 7.4], [80.2, 27.6, 119.5, 33.6], [XL + .2, 0, X1 - .2, 7.5], [XL + .2, 12.75, X1 - .2, 21.4], [XL + .2, 27.5, X1 - .2, 33.8]].map(b => flat(FT(...b), GRASS)).join('');
   const mids = RX.map(q => (q[0] + q[1]) / 2);
   for (const [y0, y1] of RY) { const m = (y0 + y1) / 2; s += dash(-.4, m, RX[0][0] - 1.6, m) + dash(RX[0][1] + 1.6, m, RX[1][0] - 1.6, m) + dash(RX[1][1] + 1.6, m, X1, m); for (const [x0, x1] of RX) s += zebra(x0 - 1.3, y0, 'x', 4) + zebra(x1 + .1, y0, 'x', 4) + zebra(x0, y0 - 1.3, 'y', 4) + zebra(x0, y1 + .1, 'y', 4); }
   for (const mx of mids) for (const [p, q] of [[Y0, 6.8], [14, 20.8], [28, YS - .6]]) s += dash(mx, p, mx, q);
@@ -76,18 +85,19 @@ const SB = [YS - .4, Y1];
 const deck = i => { const [x0, x1] = RX[i], { flat, FT, FR, face, box, ROAD, dash } = a; let s = flat(FT(x0 + .3, SB[0], x1 + .9, SB[1]), '#3f6f8a', .28); for (let y = SB[0] + 2; y < SB[1]; y += 4) s += box(x1 - .5, y, -10, .5, .7, 14, '#b9b0b8'); return s + face(FT(x0, SB[0], x1, SB[1]), ROAD) + flat(FT(x0, SB[0], x0 + .3, SB[1]), '#e0d6d0') + flat(FT(x1 - .3, SB[0], x1, SB[1]), '#e0d6d0') + face(FR(SB[0], SB[1], -16, 0, x1), '#a9a0a8') + dash((x0 + x1) / 2, SB[0], (x0 + x1) / 2, SB[1]) + w.railR(SB[0], SB[1], x0 + .08, 0, 34, '#f8f0e2'); };
 const parapet = i => w.railR(SB[0], SB[1], RX[i][1] - .08, 0, 34, '#f8f0e2');
 const items = l => [...l].sort((p, q) => p[0] + p[1] - q[0] - q[1]).map(i => place(i[0], i[1], i[2]())).join('');
+const sites = new Set(); /* plots where the builders are at work */
 const row = (n, side, night) => {
-  const inside = x => side === (x < 17 ? 'L' : x < 59 ? 'M' : 'R');
-  const all = [...LOTS.filter(l => l[3] === n && inside(l[1])).map(l => ({ x0: l[1], x1: l[1] + T.A[l[0]].w, y0: l[2], y1: l[2] + T.A[l[0]].d, s: () => lot(l, night) })), ...ROWS[n].filter(i => inside(i[0])).map(i => ({ x0: i[0], x1: i[0] + 1, y0: i[1], y1: i[1] + 1, s: () => T.run(() => place(i[0], i[1], i[2]()), night) }))];
+  const inside = x => side === (x < 17 ? 'L' : x < 59 ? 'M' : x < XL ? 'R' : 'N');
+  const all = [...LOTS.filter(l => l[3] === n && inside(l[1])).map(l => ({ x0: l[1], x1: l[1] + T.A[l[0]].w, y0: l[2], y1: l[2] + T.A[l[0]].d, s: () => lot(l, night) })), ...(side === 'N' ? lots().filter(p => p.row === n).map(p => ({ x0: p.x, x1: p.x + p.w, y0: p.y, y1: p.y + p.d, s: () => Land.art(p, night, sites.has(p.id) && 'site', topOf[p.use]) })) : []), ...(side === 'N' ? Array.from({ length: city.zones }, (_, z) => around(z, n)).flat() : ROWS[n].filter(i => inside(i[0]))).map(i => ({ x0: i[0], x1: i[0] + 1, y0: i[1], y1: i[1] + 1, s: () => T.run(() => place(i[0], i[1], i[2]()), night) }))];
   /* draw a thing only once nothing left still stands behind it */
   let out = ''; while (all.length) { let k = all.findIndex(p => !all.some(q => q !== p && ((q.x1 <= p.x0 + .05 && q.y0 < p.y1) || (q.y1 <= p.y0 + .05 && q.x0 < p.x1)))); if (k < 0) k = 0; out += all.splice(k, 1)[0].s(); }
-  if (n === 4) out = (side === 'L' ? '' : T.run(() => parapet(side === 'M' ? 0 : 1), night)) + out + (side === 'R' ? '' : T.run(() => deck(side === 'L' ? 0 : 1), night));
+  if (n === 4 && side !== 'N') out = (side === 'L' ? '' : T.run(() => parapet(side === 'M' ? 0 : 1), night)) + out + (side === 'R' ? '' : T.run(() => deck(side === 'L' ? 0 : 1), night));
   return out;
 };
 /* static layers in drawing order; the odd names are slots that movers are dropped into */
 const rowOf = n => [n + 'L', 'c' + n, n + 'M', 'k' + n, n + 'R'];
 const ORDER = ['ground', ...rowOf(0), ...rowOf(1), 'w1', 'a', 'v1', 'b', 'w2', ...rowOf(2), 'w3', 'c', 'v2', 'd', 'w4', ...rowOf(3), 'w5', 'e', ...rowOf(4)];
-function layer(name, night) { if (name === 'ground') return T.run(ground, night); if (/^\d[LMR]$/.test(name)) return row(+name[0], name[1], night); if (PROPS[name]) return T.run(() => items(PROPS[name]), night); return ''; }
+function layer(name, night) { if (name === 'ground') return T.run(ground, night); if (/^\d[LMRN]$/.test(name)) return row(+name[0], name[1], night) + (name[1] === 'R' ? `<g class="land">${row(+name[0], 'N', night)}</g>` : ''); if (PROPS[name]) return T.run(() => items([...PROPS[name], ...ownLamps(name)]), night); return ''; }
 const slot = (y, x) => { const c = x < 38 ? 'c' : 'k'; return y < -1 ? c + 0 : y < 6.9 ? c + 1 : y < 8.2 ? 'w1' : y < 12.45 ? 'v1' : y < 13.7 ? 'w2' : y < 20.9 ? c + 2 : y < 22.2 ? 'w3' : y < 26.45 ? 'v2' : y < 27.9 ? 'w4' : y < 33.3 ? c + 3 : y < 35.5 ? 'w5' : c + 4; };
 
 /* ---- traffic: keeps left, stops at red and behind the car in front ---- */
@@ -97,8 +107,8 @@ const LANES = [
   { ax: 'y', dir: 1, at: 59.35, stops: [6.8, 20.8] }, { ax: 'y', dir: -1, at: 57.35, stops: [14, 28] }
 ];
 const V = { red: [2.95, b => a.car('#c26f62', b)], taxi: [2.95, b => a.car('#eec27e', b, 1)], green: [2.95, b => a.car('#a9b98a', b)], pink: [2.95, b => a.car('#e0a3a8', b)], cream: [2.95, b => a.car('#ead9bf', b)], blue: [2.95, b => a.car('#7fa3bf', b)], van: [3.45, b => a.van('#7fa3bf', b)], van2: [3.45, b => a.van('#7f9b7c', b)], bus: [5.3, b => a.bus('#eec27e', b)], ambulance: [3.45, b => w.ambulance(b)], police: [2.95, b => w.policeCar(b)] };
-const CARS = [['red', 0, 3], ['van', 0, 24], ['taxi', 1, 28], ['green', 1, 6], ['bus', 2, 2], ['pink', 2, 25], ['cream', 3, 30], ['van2', 3, 9], ['blue', 4, 2], ['green', 4, 17], ['red', 5, 31], ['cream', 5, 12], ['ambulance', 0, 46], ['pink', 0, 68], ['police', 1, 50], ['cream', 1, 70], ['blue', 2, 44], ['taxi', 2, 66], ['green', 3, 52], ['bus', 3, 70], ['cream', 4, 44], ['blue', 5, 50], ['blue', 6, -8], ['red', 6, 16], ['van', 6, 46], ['pink', 7, 4], ['van2', 7, 32], ['green', 7, 52], ['taxi', 0, 96], ['blue', 0, 112], ['red', 1, 92], ['pink', 1, 110], ['green', 2, 90], ['van', 2, 108], ['blue', 3, 88], ['bus', 3, 104]].map(([k, l, p]) => ({ kind: k, lane: LANES[l], p, len: V[k][0], v: 0 }));
-const WALK = [[0, 7.7, .4, 14, 1], [1, 7.75, 20.2, 33.6, -1], [2, 13.1, 1, 14, -1], [3, 13.1, 20.4, 33, 1], [4, 21.45, 1, 14, 1], [5, 21.55, 20.2, 33.8, -1], [6, 27.3, 8, 14.2, 1], [7, 27.3, 20.4, 33, -1], [0, 34, 1, 14, -1], [2, 34, 20.4, 28.6, 1], [3, 7.95, 4, 12, -1], [6, 21.75, 21, 32, 1], [4, 7.75, 42, 56, 1], [0, 13.1, 51, 56.4, -1], [2, 7.7, 62, 77, -1], [3, 21.6, 42, 56, -1], [6, 21.6, 62, 77, 1], [7, 27.3, 42, 56, 1], [5, 27.3, 66, 77, -1], [1, 34, 42, 56, 1], [4, 34, 62, 77, -1], [3, 37.2, 1.5, 5, 1], [0, 38, 43, 50, 1], [5, 38.2, 62.5, 69, -1], [1, 8, 81, 116, 1], [4, 8, 84, 112, -1], [2, 21.7, 80, 118, 1], [6, 21.75, 88, 117, -1], [7, 27.3, 80, 110, 1], [5, 13.1, 78.4, 80, 1]].map(([c, y, x0, x1, d], i) => ({ cfg: C.PRESETS[c], c, y, x0, x1, d, x: x0 + (x1 - x0) * ((i * .37 + .2) % 1), k: i % 8 }));
+const CARS = [['red', 0, 3], ['van', 0, 24], ['taxi', 1, 28], ['green', 1, 6], ['bus', 2, 2], ['pink', 2, 25], ['cream', 3, 30], ['van2', 3, 9], ['blue', 4, 2], ['green', 4, 17], ['red', 5, 31], ['cream', 5, 12], ['ambulance', 0, 46], ['pink', 0, 68], ['police', 1, 50], ['cream', 1, 70], ['blue', 2, 44], ['taxi', 2, 66], ['green', 3, 52], ['bus', 3, 70], ['cream', 4, 44], ['blue', 5, 50], ['blue', 6, -8], ['red', 6, 16], ['van', 6, 46], ['pink', 7, 4], ['van2', 7, 32], ['green', 7, 52], ['taxi', 0, 96], ['blue', 0, 112], ['red', 1, 92], ['pink', 1, 110], ['green', 2, 90], ['van', 2, 108], ['blue', 3, 88], ['bus', 3, 104], ['cream', 0, 134], ['green', 1, 132], ['taxi', 2, 130], ['red', 3, 136]].map(([k, l, p]) => ({ kind: k, lane: LANES[l], p, len: V[k][0], v: 0 }));
+const WALK = [[0, 7.7, .4, 14, 1], [1, 7.75, 20.2, 33.6, -1], [2, 13.1, 1, 14, -1], [3, 13.1, 20.4, 33, 1], [4, 21.45, 1, 14, 1], [5, 21.55, 20.2, 33.8, -1], [6, 27.3, 8, 14.2, 1], [7, 27.3, 20.4, 33, -1], [0, 34, 1, 14, -1], [2, 34, 20.4, 28.6, 1], [3, 7.95, 4, 12, -1], [6, 21.75, 21, 32, 1], [4, 7.75, 42, 56, 1], [0, 13.1, 51, 56.4, -1], [2, 7.7, 62, 77, -1], [3, 21.6, 42, 56, -1], [6, 21.6, 62, 77, 1], [7, 27.3, 42, 56, 1], [5, 27.3, 66, 77, -1], [1, 34, 42, 56, 1], [4, 34, 62, 77, -1], [3, 37.2, 1.5, 5, 1], [0, 38, 43, 50, 1], [5, 38.2, 62.5, 69, -1], [1, 8, 81, 116, 1], [4, 8, 84, 112, -1], [2, 21.7, 80, 118, 1], [6, 21.75, 88, 117, -1], [7, 27.3, 80, 110, 1], [5, 13.1, 78.4, 80, 1], [0, 8, 121, 142, 1], [3, 21.7, 121, 142, -1], [2, 27.3, 121, 142, 1], [5, 34, 122, 143, -1]].map(([c, y, x0, x1, d], i) => ({ cfg: C.PRESETS[c], c, y, x0, x1, d, x: x0 + (x1 - x0) * ((i * .37 + .2) % 1), k: i % 8 }));
 let clock = 0;
 function light() { const t = clock % 19; return t < 8 ? 'x' : t < 11 ? '' : t < 16 ? 'y' : ''; }
 function step(dt) {
@@ -113,6 +123,8 @@ function step(dt) {
   for (const w of WALK) { w.x += w.d * dt * .8; if (w.x > w.x1) w.d = -1; if (w.x < w.x0) w.d = 1; }
 }
 const edge = c => { const y = c.lane.ax === 'y', end = y ? Y1 : X1, lo = c.p - (y ? Y0 : -.4), hi = end - (c.p + c.len); return Math.max(0, Math.min(1, Math.min(lo, hi) / 1.2 + .1)); };
-const api = { light, ORDER, LOTS, SPOTS, layer, slot, step, CARS, WALK, V, edge, X1, Y0, Y1 };
+/* show another city: plain data as kept by Land */
+const setCity = c => { city = c; X1 = XL + ZW * c.zones; };
+const api = { light, ORDER, LOTS, SPOTS, layer, slot, step, CARS, WALK, V, edge, setCity, sites, get X1() { return X1; }, Y0, Y1 };
 if (node) module.exports = api; else root.Scene = api;
 })(typeof window !== 'undefined' ? window : globalThis);

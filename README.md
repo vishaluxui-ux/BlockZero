@@ -4,6 +4,8 @@ Art kit and first screens for BlockZero, a cozy 2.5D daily life simulator for th
 
 ![The BlockZero town](assets/town/preview.png)
 
+![A furnished floor in the home builder](assets/build/preview.png)
+
 ![Eight BlockZero characters](assets/characters/cast.png)
 
 ## Try it
@@ -14,8 +16,11 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
-- **Town** (`town/`): 67 assets assembled into a moving world (town, homes, river, hills, beach, sea and island), by day or evening, with each asset also shown on its own.
-- **Insides** (in the town page): 12 places to step into, from the coffee shop to the garden park, with 19 kinds of flooring to switch between. At night the lights are on everywhere except the theatre.
+- **Town** (`town/`): a moving world (town, homes, river, hills, beach, sea and island), by day or evening, with each asset also shown on its own.
+- **Buy land** (in the town page): buy plots of seven kinds, build on them, and expand the city with up to four new districts. Coins, prices and amounts are placeholders. The city is saved in the browser.
+- **Real estate** (in the town page): 30 assets such as plots, For Sale signs, fences, a land office, a crane and a digger.
+- **Home builder** (`builder/`): a house of up to three floors to change freely. Drag the floor boxes to resize rooms (sizes in ft and sq ft), and pick walls, windows, doors, flooring, lights, fans, plants, furniture and the roof. The house is saved in the browser.
+- **Insides** (in the town page): 12 places to step into, from the coffee shop to the garden park, with 32 kinds of flooring to switch between. At night the lights are on everywhere except the theatre.
 - **Heritage quarter** (in the town page): temples, a masjid, a church, a stupa, a pagoda, two forts and statues.
 - **Home kit** (`home/`): 106 appliances and pieces of furniture with colours and on or open states, plus six furnished rooms.
 - **Character creator** (`creator/`): skin, face, hair, outfit, accessories, name, age, career and traits, with four directions and a walk cycle.
@@ -34,11 +39,16 @@ npx serve .
 | `src/home.js` | Home items: fridges, TVs, laundry, cooling, sofas, tables, beds, bathroom, lights |
 | `src/sacred.js` | Temples, masjid, church, Buddhist places, forts and statues |
 | `src/places.js` | Shop, cinema, hospital, police, office, factory and garden fittings, and the inside of 12 places |
-| `src/floors.js` | 19 floor patterns that fill any room |
+| `src/land.js` | Plots, signs, fences and building-site pieces, and the rules for buying land and growing the city |
+| `src/build.js` | Walls, windows and doors |
+| `src/decor.js` | Lights, fans, indoor and outdoor plants, garden pieces and stairs |
+| `src/house.js` | The house as plain data, and its drawing floor by floor and from outside |
+| `src/floors.js` | 32 floor patterns that fill any room |
 | `src/interiors.js` | Furnished rooms built from the home items |
 | `assets/inside` | The insides, day and evening, their fittings and the floorings, as SVG |
+| `assets/build` | Walls, windows, doors, floorings, lights, fans, plants, stairs, roofs and the show home, as SVG |
 | `assets/home` | Every home item in each colour and state, and the rooms, as SVG |
-| `assets/town` | Every town asset as SVG, day and evening |
+| `assets/town` | Every town and real estate asset as SVG, day and evening |
 | `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
 | `assets/characters/sprites` | Eight ready characters, four directions, idle plus eight walk frames |
 | `assets/buildings` | Four shops, roof on or off, day or evening |
@@ -60,7 +70,7 @@ const Town = require('./src/town.js');
 const svg = Town.svg('bakery', { night: true });
 ```
 
-`Object.keys(Town.A)` lists every asset id, and each entry has its footprint in tiles (`w`, `d`). In a page, load `chibi.js`, `room.js`, `building.js`, `town.js` and `world.js` in that order and use the global `Town`. In Node, also `require('./src/world.js')` to add the homes and landscapes.
+`Object.keys(Town.A)` lists every asset id, and each entry has its footprint in tiles (`w`, `d`). In a page, load `chibi.js`, `room.js`, `building.js`, `town.js` and `world.js` in that order and use the global `Town`. In Node, also `require('./src/world.js')` to add the homes and landscapes, `./src/sacred.js` for the heritage quarter and `./src/land.js` for the real estate assets.
 
 ## Use a home item in code
 
@@ -79,6 +89,7 @@ node tools/export-buildings.js assets/buildings
 node tools/export-town.js assets/town
 node tools/export-home.js assets/home
 node tools/export-inside.js assets/inside
+node tools/export-build.js assets/build
 ```
 
 ## Drawing rules

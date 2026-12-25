@@ -1,0 +1,38 @@
+#tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+#levels{left:18px;top:112px;display:flex;flex-direction:column;padding:6px;gap:2px}
+#levels button{height:44px;padding:0 16px;border-radius:16px;font-weight:700;font-size:15px;text-align:left;white-space:nowrap}
+#levels button:hover{background:rgba(255,240,225,.13)}
+#levels button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+#edit{display:flex;align-items:center;gap:2px;padding:6px;bottom:88px;left:calc((100% - 420px)/2);transform:translateX(-50%);max-width:calc(100% - 460px);overflow-x:auto;scrollbar-width:none}
+#edit[hidden]{display:none}
+#edit button{flex:none;height:44px;padding:0 13px;border-radius:16px;font-weight:700;font-size:15px;white-space:nowrap}
+#edit button:hover{background:rgba(255,240,225,.13)}
+#edit button[aria-pressed=true]{background:var(--pink);color:var(--deep)}
+#edit .c{width:44px;padding:5px;border-radius:50%}#edit .c[aria-pressed=true]{background:none;box-shadow:inset 0 0 0 3px var(--pink)}
+#edit i{display:block;width:100%;height:100%;border-radius:50%;border:2.5px solid #f0ddd0;box-shadow:inset 7px 0 0 rgba(93,53,88,.16)}
+#stage [data-uid],#stage [data-op],#stage [data-wall],#stage [data-floor],#stage [data-ext],#stage [data-roof],#stage [data-open]{cursor:pointer}
+#stage .sel{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff3c9);cursor:move}
+#stage .room{fill:none;stroke:#fffaf0;stroke-width:4;stroke-dasharray:12 9;pointer-events:none}
+#stage .px{transform:scale(var(--px,1))}
+#stage .grip{cursor:move}#stage .grip .dot{fill:#fffaf2;stroke:#4b3832;stroke-width:2.500}#stage .grip path{fill:none;stroke:#4b3832;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}#stage .grip:hover .dot{fill:#f3aaa3}
+#stage .tag{pointer-events:none}#stage .tag rect{fill:#3a2c36;fill-opacity:.88}#stage .tag text{fill:#fdf3e6;font:800 16px "M PLUS Rounded 1c",system-ui,sans-serif;text-anchor:middle}#stage .tag .small{font-size:13px;font-weight:700}#stage .tag.dim{opacity:.72}
+.now{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;margin-bottom:8px}.now b{font-size:18px;grid-row:span 2;align-self:center}.now span{font-weight:700;font-size:15px;text-align:right}
+#stage .name{font:400 46px "Mochiy Pop One","M PLUS Rounded 1c",sans-serif;fill:#3a2c36;text-anchor:middle}.night #stage .name{fill:#fdf3e6}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg+.tiles,.chips+.tiles,.seg+.chips{margin-top:12px}
+.plans{grid-template-columns:repeat(5,1fr)}.plans button{font-size:12px;padding:6px 2px 7px}.plans svg{height:44px!important}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:700;font-size:15px;min-height:48px}
+.step{display:flex;align-items:center;gap:6px}.step button{width:44px;height:44px;border-radius:50%;background:rgba(255,240,225,.13);font-size:22px;font-weight:700}.step b{min-width:54px;text-align:center}
+.step button:disabled{opacity:.35}
+label.t{margin:12px 0 0}
+#opts p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+#sets{margin-bottom:16px}#sets button{height:40px;padding:0 12px;font-size:14px}
+@media(max-width:1100px){#levels{right:496px;flex-direction:row;overflow-x:auto;scrollbar-width:none}#levels button{flex:none}}
+@media(max-width:860px){#levels{right:432px}#edit{left:calc((100% - 348px)/2);max-width:calc(100% - 380px)}#levels button{padding:0 11px;font-size:14px}}
+@media(max-width:680px){
+ #tabs{display:flex}
+ #levels{left:10px;right:10px;top:72px;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:4px}#levels button{flex:1 0 auto;height:40px;padding:0 10px;text-align:center}
+ header p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+ #zoom{flex-direction:row}#zoom button{width:38px;height:40px}
+ #edit{left:50%;bottom:calc(48% + 66px);max-width:calc(100% - 16px);padding:4px}#edit button{height:40px;padding:0 10px;font-size:14px}#edit .c{width:40px}
+ #stage .tag>.px>*{transform:scale(.78)}}

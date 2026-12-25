@@ -5,3 +5,19 @@
 #town svg{will-change:transform;pointer-events:none}
 .tiles.kit.floors svg{height:64px}
 #stage{-webkit-user-select:none;user-select:none}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+#town #marks{will-change:auto}#marks .px{transform:scale(var(--px,1))}
+#marks .pin{pointer-events:auto;cursor:pointer}#marks .pin rect,#marks .pin path{fill:#fdf3e6;stroke:#4b3832;stroke-width:2;stroke-linejoin:round}#marks .pin path{stroke:none}#marks text{font:800 15px "M PLUS Rounded 1c",system-ui,sans-serif;fill:#3a2c36;text-anchor:middle}
+#marks .own rect,#marks .own path{fill:#a7cdc7}#marks .more rect,#marks .more path,#marks .on rect,#marks .on path{fill:#f3aaa3}
+#marks.far .pin:not(.more){display:none}#marks .ring{fill:#fff3c9;fill-opacity:.18;stroke:#fffaf0;stroke-width:9;stroke-dasharray:26 18;stroke-linecap:round}
+.coin{display:inline-block!important;width:18px!important;height:18px!important;margin:0 4px 0 0!important;vertical-align:-3px}
+.purse{display:flex;align-items:center;gap:4px;margin-bottom:14px}.purse .coin{width:28px!important;height:28px!important}.purse b{font-size:22px}.purse span{margin-left:auto;font-size:14px;color:var(--soft);font-weight:700}
+.deed{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;margin-bottom:12px}.deed b{font-size:18px}.deed span{font-weight:700;font-size:15px;text-align:right}.deed i{font-style:normal;font-size:14px;color:var(--soft)}
+.wide{display:block;width:100%;min-height:48px;margin:0 0 10px;padding:8px 14px;border-radius:18px;border:2px solid rgba(255,240,225,.3);font-weight:700;font-size:15px}.wide:hover{background:rgba(255,240,225,.13)}.wide.main{background:var(--pink);border-color:var(--pink);color:var(--deep)}.wide.main:hover{background:#ffc3bc}
+.wide+fieldset{margin-top:20px}fieldset+.wide{margin-top:-4px}#opts p{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.cost{display:block;margin-top:3px;font-size:13px}
+.look div{background:#f3e3d6;color:var(--deep);border-radius:16px;padding:6px 4px 9px;font-size:13px;line-height:1.15;font-weight:700;text-align:center}
+@media(max-width:680px){#tabs{display:flex}}
+#solo:empty{pointer-events:none}
+.price{white-space:nowrap}
+@media(max-width:680px){#marks .px>*{transform:scale(.8)}}

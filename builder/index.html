@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BlockZero home builder</title>
+<meta name="claude:search" content="Home builder and decorator for a cozy 2.5D life simulation game, similar to the build mode of The Sims. Build a house with a ground floor, first floor and second floor, choose walls, flooring, windows, doors, stairs, lights, fans, indoor and outdoor plants, furniture and a roof, then drag, turn, recolour and switch things on. Isometric pastel vector art with day and evening views.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../styles/creator.css"><link rel="stylesheet" href="../corner-shop/building.css"><link rel="stylesheet" href="../home/home.css"><link rel="stylesheet" href="builder.css">
+</head><body>
+<main>
+  <svg id="stage" role="img" aria-label="Your house"></svg>
+  <header class="glass"><h1>BlockZero</h1><p id="who"></p></header>
+  <div class="glass" id="levels" role="group" aria-label="Which floor to show"></div>
+  <div class="glass" id="zoom" role="toolbar" aria-label="Zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button></div>
+  <div class="glass" id="edit" role="toolbar" aria-label="Change the chosen thing" hidden></div>
+  <div class="glass" id="bar" role="toolbar" aria-label="House controls"><button id="undo">Undo</button><button id="redo">Redo</button><button id="night" aria-pressed="false">Evening</button><button id="save" hidden>Save picture</button></div>
+  <section class="glass" id="panel" aria-label="Build and decorate"><div id="tabs" role="tablist"></div><div id="opts" role="tabpanel" tabindex="-1"></div></section>
+  <p id="toast" role="status"></p>
+</main>
+<script src="../src/chibi.js"></script><script src="../src/room.js"></script><script src="../src/building.js"></script><script src="../src/town.js"></script><script src="../src/world.js"></script><script src="../src/home.js"></script><script src="../src/floors.js"></script><script src="../src/interiors.js"></script><script src="../src/places.js"></script><script src="../src/build.js"></script><script src="../src/decor.js"></script><script src="../src/house.js"></script><script src="app.js"></script>
+</body></html>
