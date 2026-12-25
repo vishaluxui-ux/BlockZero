@@ -190,6 +190,8 @@ function layers(cfg) {
 }
 const BOX = '-90 -450 1360 1500';
 const svg = (cfg, o = {}) => { const l = layers(cfg); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BOX}"${o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ''}>${l.back}${walker(o.walker)}${l.front}</svg>`; };
-const api = { layers, walker, svg, SHOPS, WALLS, TRIMS, DEFAULT };
+/* the building alone, for placing in a town. The lit interior is marked so a night tint can skip it. */
+function core(cfg) { const b = { ...DEFAULT, ...cfg }; return '\u0001' + shopInside(b) + '\u0002' + shopFront(b).replace(/<text[^]*?<\/text>/g, '\u0001$&\u0002') + (b.inside ? upperOpen(b) : upperClosed(b)) + propsNear(b); }
+const api = { layers, walker, svg, core, SHOPS, WALLS, TRIMS, DEFAULT, kit: { GOODS, person, stool, pot, tuft, flower, bucket, blob, esc } };
 if (node) module.exports = api; else root.Building = api;
 })(typeof window !== 'undefined' ? window : globalThis);

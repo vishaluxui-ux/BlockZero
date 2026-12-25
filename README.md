@@ -2,6 +2,8 @@
 
 Art kit and first screens for BlockZero, a cozy 2.5D daily life simulator for the browser. Everything is drawn in code as layered isometric SVG, with no 3D models and no build step.
 
+![The BlockZero town](assets/town/preview.png)
+
 ![Eight BlockZero characters](assets/characters/cast.png)
 
 ## Try it
@@ -12,6 +14,7 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
+- **Town** (`town/`): 36 assets assembled into a moving town, by day or evening, with each asset also shown on its own.
 - **Character creator** (`creator/`): skin, face, hair, outfit, accessories, name, age, career and traits, with four directions and a walk cycle.
 - **Corner shop** (`corner-shop/`): a café, bakery, florist or bookshop with an apartment above, a look-inside view and evening light.
 
@@ -22,6 +25,9 @@ npx serve .
 | `src/chibi.js` | Character drawing: a config object in, SVG out |
 | `src/room.js` | Isometric helpers and the bedroom |
 | `src/building.js` | The corner shop, apartment and street props |
+| `src/town.js` | Town assets: buildings, park, trees, roads, street items and vehicles |
+| `src/scene.js` | Town layout, traffic and people |
+| `assets/town` | Every town asset as SVG, day and evening |
 | `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
 | `assets/characters/sprites` | Eight ready characters, four directions, idle plus eight walk frames |
 | `assets/buildings` | Four shops, roof on or off, day or evening |
@@ -36,11 +42,21 @@ const svg = Chibi.svg({ ...Chibi.DEFAULT, hair: 'curly', top: 'hoodie' }, { dir:
 
 `dir` is `SE`, `SW`, `NE` or `NW`. `walk` runs from 0 to 1, and leaving it out gives the idle pose. In a page, load the file with a script tag and use the global `Chibi`.
 
+## Use a town asset in code
+
+```js
+const Town = require('./src/town.js');
+const svg = Town.svg('bakery', { night: true });
+```
+
+`Object.keys(Town.A)` lists every asset id, and each entry has its footprint in tiles (`w`, `d`). In a page, load `chibi.js`, `room.js`, `building.js` and `town.js` in that order and use the global `Town`.
+
 ## Regenerate the SVG files
 
 ```sh
 node tools/export-characters.js assets/characters
 node tools/export-buildings.js assets/buildings
+node tools/export-town.js assets/town
 ```
 
 ## Drawing rules
