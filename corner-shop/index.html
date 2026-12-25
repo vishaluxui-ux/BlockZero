@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BlockZero corner shop</title>
+<meta name="claude:search" content="An illustrated isometric corner building for a cozy 2.5D life simulation game, with an open shop below and a small apartment above. Switch it between café, bakery, florist and bookshop, rename the sign, recolor walls and trim, lift the roof to look inside, turn on evening light, zoom in and download it as SVG. A cutaway dollhouse in hand-drawn pastel vector style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../styles/creator.css"><link rel="stylesheet" href="building.css">
+</head><body>
+<main>
+  <svg id="stage" role="img" aria-label="Corner shop with an apartment above"><g id="back"></g><g id="walker"></g><g id="front"></g></svg>
+  <header class="glass"><h1>BlockZero</h1><p id="who"></p></header>
+  <div class="glass" id="zoom" role="toolbar" aria-label="Zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button></div>
+  <div class="glass" id="bar" role="toolbar" aria-label="Building controls">
+    <button id="roof" aria-pressed="false">Look inside</button>
+    <button id="night" aria-pressed="false">Evening</button>
+    <button id="shuffle">Shuffle colors</button>
+    <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9M8 5 4 9l4 4"/></svg></button>
+    <button id="save" hidden>Save SVG</button>
+  </div>
+  <section class="glass" id="panel" aria-label="Customize the building"><h2>Corner shop</h2><div id="opts">
+    <fieldset><legend>Shop</legend><div class="tiles shops" id="shops"></div></fieldset>
+    <fieldset><label class="t" for="sign">Sign</label><input type="text" id="sign" maxlength="16" autocomplete="off"></fieldset>
+    <fieldset><legend>Walls</legend><div class="sw" id="walls"></div></fieldset>
+    <fieldset><legend>Sign, door and awning</legend><div class="sw" id="trims"></div></fieldset>
+  </div></section>
+  <p id="toast" role="status"></p>
+</main>
+<script src="../src/chibi.js"></script><script src="../src/room.js"></script><script src="../src/building.js"></script><script src="app.js"></script>
+</body></html>

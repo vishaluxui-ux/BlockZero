@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BlockZero character creator</title>
+<meta name="claude:search" content="A character creator for a cozy 2.5D life simulation game. Pick skin tone, face, hair, outfit, hats, bags, name, age, career and traits for a chibi character standing in an isometric pastel bedroom, turn it four ways, watch it walk and download it as SVG. An avatar maker or dress-up tool in hand-drawn vector style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../styles/creator.css">
+</head><body>
+<main>
+  <svg id="stage" role="img" aria-label="Your character in their room"><g id="room"></g><g id="actor"></g></svg>
+  <header class="glass"><h1>BlockZero</h1><p id="who"></p></header>
+  <aside class="glass" id="sizes" aria-label="In-game size, four directions"><div id="four"></div><span>In-game size</span></aside>
+  <div class="glass" id="bar" role="toolbar" aria-label="Character controls">
+    <button id="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span aria-hidden="true">Turn</span>
+    <button id="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    <button id="walk" aria-pressed="false">Walk</button>
+    <button id="shuffle">Shuffle</button>
+    <button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9M8 5 4 9l4 4"/></svg></button>
+    <button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M20 9H9a5 5 0 0 0 0 10h6M16 5l4 4-4 4"/></svg></button>
+    <button id="save" hidden>Save SVG</button>
+  </div>
+  <section class="glass" id="panel" aria-label="Customize">
+    <div id="tabs" role="tablist"></div>
+    <div id="opts" role="tabpanel" tabindex="-1"></div>
+  </section>
+  <p id="toast" role="status"></p>
+</main>
+<script src="../src/chibi.js"></script><script src="../src/room.js"></script><script src="app.js"></script>
+</body></html>

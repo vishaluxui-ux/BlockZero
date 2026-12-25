@@ -1,0 +1,50 @@
+# BlockZero
+
+Art kit and first screens for BlockZero, a cozy 2.5D daily life simulator for the browser. Everything is drawn in code as layered isometric SVG, with no 3D models and no build step.
+
+![Eight BlockZero characters](assets/characters/cast.png)
+
+## Try it
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+npx serve .
+```
+
+- **Character creator** (`creator/`): skin, face, hair, outfit, accessories, name, age, career and traits, with four directions and a walk cycle.
+- **Corner shop** (`corner-shop/`): a café, bakery, florist or bookshop with an apartment above, a look-inside view and evening light.
+
+## What is where
+
+| Folder | Contents |
+| --- | --- |
+| `src/chibi.js` | Character drawing: a config object in, SVG out |
+| `src/room.js` | Isometric helpers and the bedroom |
+| `src/building.js` | The corner shop, apartment and street props |
+| `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
+| `assets/characters/sprites` | Eight ready characters, four directions, idle plus eight walk frames |
+| `assets/buildings` | Four shops, roof on or off, day or evening |
+| `tools` | Scripts that regenerate the SVG files |
+
+## Use a character in code
+
+```js
+const Chibi = require('./src/chibi.js');
+const svg = Chibi.svg({ ...Chibi.DEFAULT, hair: 'curly', top: 'hoodie' }, { dir: 'SW', walk: 0.25 });
+```
+
+`dir` is `SE`, `SW`, `NE` or `NW`. `walk` runs from 0 to 1, and leaving it out gives the idle pose. In a page, load the file with a script tag and use the global `Chibi`.
+
+## Regenerate the SVG files
+
+```sh
+node tools/export-characters.js assets/characters
+node tools/export-buildings.js assets/buildings
+```
+
+## Drawing rules
+
+- Isometric 2:1, one floor tile is 140 x 70 units.
+- Characters sit on a 200 x 280 canvas with their feet at (100, 256).
+- Ink is `#4b3832` with rounded lines, flat fills and one shade plane on the left.

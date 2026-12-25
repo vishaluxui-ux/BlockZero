@@ -1,0 +1,13 @@
+#stage{touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+body{transition:background .3s}body.night{background:#5d6194}
+#zoom{right:420px;top:18px;display:flex;flex-direction:column;padding:4px}
+#zoom button{width:44px;height:44px;border-radius:16px;font:700 24px/1 "M PLUS Rounded 1c",sans-serif}#zoom button:hover{background:rgba(255,240,225,.13)}
+#zoom #fit{font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,240,225,.1);border-radius:18px;padding:4px}
+.seg button{height:44px;border-radius:14px;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.shops{grid-template-columns:repeat(4,1fr)}
+h2{margin:0;padding:18px 18px 14px;font-weight:800;font-size:18px;border-bottom:1px solid rgba(255,240,225,.14)}
+@media(max-width:860px){#zoom{right:366px}}
+@media(max-width:680px){#zoom{right:10px;top:10px}h2{display:none}.shops{grid-template-columns:repeat(4,1fr)}#opts{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
