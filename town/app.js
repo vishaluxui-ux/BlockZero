@@ -1,17 +1,19 @@
 {
 const $ = i => document.getElementById(i), S = Scene, NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion:reduce)'), { iso } = Room;
-const TABS = [['town', 'Town'], ['Buildings', 'Buildings'], ['Nature', 'Nature'], ['Streets', 'Streets']];
-const GROUPS = { Buildings: ['Buildings'], Nature: ['Nature'], Streets: ['Streets', 'Vehicles', 'Roads'] }, all = Object.values(Town.A);
+const TABS = [['town', 'World'], ['Homes', 'Homes'], ['Buildings', 'Places'], ['Nature', 'Nature'], ['Streets', 'Streets']];
+const GROUPS = { Homes: ['Homes'], Buildings: ['Services', 'Buildings'], Nature: ['Nature'], Streets: ['Streets', 'Vehicles', 'Roads'] }, all = Object.values(Town.A);
+/* one entry per kind of place, homes and landmarks first come first served */
+const PLACES = [...S.LOTS, ...S.SPOTS].filter((l, i, q) => q.findIndex(k => k[0] === l[0]) === i);
 let tab = 'town', only = null, night = false, paused = false, view = null, home = null;
 
-/* one group per layer, in drawing order */
-const G = {}; for (const n of S.ORDER) { const g = document.createElementNS(NS, 'g'); $('town').append(g); G[n] = g; }
-const paint = () => { for (const n of S.ORDER) if (!/^[cvw]\d$/.test(n)) G[n].innerHTML = S.layer(n, night); cars(); };
+/* one svg per layer, in drawing order: each keeps its own surface, so moving cars do not redraw the buildings */
+const G = {}; for (const n of S.ORDER) { const g = document.createElementNS(NS, 'svg'); $('town').append(g); G[n] = g; }
+const paint = () => { for (const n of S.ORDER) if (!/^[ckvw]\d$/.test(n)) G[n].innerHTML = S.layer(n, night); cars(); };
 const el = () => document.createElementNS(NS, 'g'), carEl = S.CARS.map(el), walkEl = S.WALK.map(el), cache = {};
 function cars() { S.CARS.forEach((c, i) => { carEl[i].innerHTML = Town.run(() => S.V[c.kind][1](c.lane.dir < 0), night); }); for (const k in cache) delete cache[k]; }
 let frame = 0, lamps = ['r', false];
 function move(people) {
-  const put = {}; const drop = (y, x, e) => (put[S.slot(y)] ||= []).push([x + y, e]);
+  const put = {}; const drop = (y, x, e) => (put[S.slot(y, x)] ||= []).push([x + y, e]);
   S.CARS.forEach((c, i) => {
     const e = carEl[i], y = c.lane.ax === 'y', mid = c.p + c.len / 2, dx = y ? (c.lane.at - c.p) * 70 : (c.p - c.lane.at) * 70, dy = (c.p + c.lane.at) * 35;
     e.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})${y ? ' translate(1200 0) scale(-1 1)' : ''}`); e.setAttribute('opacity', S.edge(c).toFixed(2));
@@ -31,12 +33,12 @@ function move(people) {
 
 /* camera */
 const area = () => { const W = innerWidth, H = innerHeight, ph = W <= 680, pw = ph ? 0 : W <= 860 ? 348 : 402; return { W, H, w: W - pw, h: ph ? H * .52 : H, ph }; };
-const cam = () => { const a = area(); $('stage').setAttribute('viewBox', `${view.x - a.w / 2 / view.s} ${view.y - a.h / 2 / view.s} ${a.W / view.s} ${a.H / view.s}`); };
+const cam = () => { const a = area(); const v = `${view.x - a.w / 2 / view.s} ${view.y - a.h / 2 / view.s} ${a.W / view.s} ${a.H / view.s}`; if (only) $('solo').setAttribute('viewBox', v); else for (const n in G) G[n].setAttribute('viewBox', v); };
 const frameBox = ([x, y, w, h], m = 1) => { const a = area(), top = a.ph ? 10 : 24, bot = a.ph ? 60 : 84, s = Math.min((a.w - 24) / w, (a.h - top - bot) / h) * m; return { x: x + w / 2, y: y + h / 2 + (bot - top) / 2 / s, s }; };
-const TOWN = [600 - (S.Y1 + .4) * 70, -330, (S.X1 + S.Y1 + .8) * 70, 3150];
+const TOWN = [600 - (S.Y1 + .4) * 70, -640, (S.X1 + S.Y1 - S.Y0 + .4) * 70, 5790];
 const box = () => only ? Town.bounds(only) : TOWN;
 function fit() { home = frameBox(box(), only ? .92 : 1); view = { ...home }; cam(); }
-function zoom(k, px, py) { const a = area(), s = Math.max(home.s * .7, Math.min(home.s * (only ? 5 : 14), view.s * k)), dx = (px ?? a.w / 2) - a.w / 2, dy = (py ?? a.h / 2) - a.h / 2; view.x += dx / view.s - dx / s; view.y += dy / view.s - dy / s; view.s = s; cam(); }
+function zoom(k, px, py) { const a = area(), s = Math.max(home.s * .7, Math.min(home.s * (only ? 5 : 24), view.s * k)), dx = (px ?? a.w / 2) - a.w / 2, dy = (py ?? a.h / 2) - a.h / 2; view.x += dx / view.s - dx / s; view.y += dy / view.s - dy / s; view.s = s; cam(); }
 let fly = 0;
 function flyTo(t) { cancelAnimationFrame(fly); if (calm.matches) { view = t; cam(); return; } const f = { ...view }, t0 = performance.now(); const go = n => { const q = Math.min(1, (n - t0) / 650), e = 1 - (1 - q) ** 3; view = { x: f.x + (t.x - f.x) * e, y: f.y + (t.y - f.y) * e, s: f.s * (t.s / f.s) ** e }; cam(); if (q < 1) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); }
 addEventListener('resize', fit);
@@ -57,22 +59,22 @@ function panel(keep) {
   const y = $('opts').scrollTop;
   $('tabs').innerHTML = TABS.map(t => `<button role="tab" id="tab-${t[0]}" aria-controls="opts" data-tab="${t[0]}" aria-selected="${t[0] === tab}" tabindex="${t[0] === tab ? 0 : -1}">${t[1]}</button>`).join('');
   $('opts').setAttribute('aria-labelledby', 'tab-' + tab);
-  $('opts').innerHTML = tab === 'town' ? `<fieldset><legend>Visit a place</legend><div class="tiles kit">${S.LOTS.map(l => `<button data-go="${l[0]}">${Town.svg(l[0])}${Town.A[l[0]].name}</button>`).join('')}</div></fieldset>`
+  $('opts').innerHTML = tab === 'town' ? `<fieldset><legend>Visit a place</legend><div class="tiles kit">${PLACES.map(l => `<button data-go="${l[0]}">${Town.svg(l[0])}${Town.A[l[0]].name}</button>`).join('')}</div></fieldset>`
     : GROUPS[tab].map(g => `<fieldset><legend>${g}</legend><div class="tiles kit">${all.filter(a => a.group === g).map(thumb).join('')}</div></fieldset>`).join('');
   $('opts').scrollTop = keep ? y : 0;
 }
 function show(id) {
   only = id; $('town').style.display = id ? 'none' : ''; $('solo').innerHTML = id ? Town.asset(id, { night }) : '';
-  $('who').textContent = id ? Town.A[id].name : 'Town preview'; $('back').hidden = !id; $('traffic').hidden = !!id; $('save').hidden = !(id && saver); fit();
+  $('who').textContent = id ? Town.A[id].name : 'World preview'; $('back').hidden = !id; $('traffic').hidden = !!id; $('save').hidden = !(id && saver); fit();
   document.querySelectorAll('[data-id]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
 }
 function openTab(t, focus) { tab = t; panel(); if (t === 'town') { if (only) show(null); } else show(all.find(a => a.group === GROUPS[t][0]).id); if (focus) $('tab-' + t).focus(); }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) openTab(b.dataset.tab); });
-$('tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); openTab(TABS[(TABS.findIndex(t => t[0] === tab) + d + 4) % 4][0], true); });
+$('tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); openTab(TABS[(TABS.findIndex(t => t[0] === tab) + d + TABS.length) % TABS.length][0], true); });
 $('opts').addEventListener('click', e => {
   const d = e.target.closest('button')?.dataset; if (!d) return;
   if (d.id) show(d.id);
-  if (d.go) { const l = S.LOTS.find(q => q[0] === d.go), b = Town.bounds(d.go); flyTo(frameBox([b[0] + (l[1] - l[2]) * 70, b[1] + (l[1] + l[2]) * 35, b[2], b[3]], .95)); }
+  if (d.go) { const l = PLACES.find(q => q[0] === d.go), b = Town.bounds(d.go); flyTo(frameBox([b[0] + (l[1] - l[2]) * 70, b[1] + (l[1] + l[2]) * 35, b[2], b[3]], .95)); }
 });
 $('night').onclick = () => { night = !night; $('night').setAttribute('aria-pressed', night); document.body.classList.toggle('night', night); paint(); lamps[1] = null; move(true); if (only) $('solo').innerHTML = Town.asset(only, { night }); };
 $('traffic').onclick = () => { paused = !paused; $('traffic').textContent = paused ? 'Play' : 'Pause'; };

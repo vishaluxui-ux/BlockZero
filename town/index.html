@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>BlockZero town kit</title>
-<meta name="claude:search" content="A town of isometric game assets for a cozy 2.5D life simulation: office, bakery, grocery shop, coffee shop, toy shop, theatre, factory, clinic, homes, park, trees, roads, street furniture and vehicles. Explore the moving town by day or evening, fly to each place, or open any single asset and save it as SVG. A miniature city builder tile set in hand-drawn pastel vector style.">
+<meta name="claude:search" content="A town of isometric game assets for a cozy 2.5D life simulation: office, bakery, grocery shop, coffee shop, toy shop, theatre, factory, hospital, police station, many kinds of homes and apartments, parks, mountains, beach, lake, pond, river, sea, ocean and island, trees, roads and vehicles. Explore the moving world by day or evening, fly to each place, or open any single asset and save it as SVG. A miniature city builder tile set in hand-drawn pastel vector style.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="../styles/creator.css"><link rel="stylesheet" href="../corner-shop/building.css"><link rel="stylesheet" href="kit.css">
 </head><body>
 <main>
-  <svg id="stage" role="img" aria-label="Town and asset preview"><g id="town"></g><g id="solo"></g></svg>
-  <header class="glass"><h1>BlockZero</h1><p id="who">Town preview</p></header>
+  <div id="stage" role="img" aria-label="World and asset preview"><div id="town"></div><svg id="solo"></svg></div>
+  <header class="glass"><h1>BlockZero</h1><p id="who">World preview</p></header>
   <div class="glass" id="zoom" role="toolbar" aria-label="Zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button></div>
-  <div class="glass" id="bar" role="toolbar" aria-label="View controls"><button id="back" hidden>Back to town</button><button id="night" aria-pressed="false">Evening</button><button id="traffic">Pause</button><button id="save" hidden>Save SVG</button></div>
+  <div class="glass" id="bar" role="toolbar" aria-label="View controls"><button id="back" hidden>Back to world</button><button id="night" aria-pressed="false">Evening</button><button id="traffic">Pause</button><button id="save" hidden>Save SVG</button></div>
   <section class="glass" id="panel" aria-label="Assets"><div id="tabs" role="tablist"></div><div id="opts" role="tabpanel" tabindex="-1"></div></section>
   <p id="toast" role="status"></p>
 </main>
-<script src="../src/chibi.js"></script><script src="../src/room.js"></script><script src="../src/building.js"></script><script src="../src/town.js"></script><script src="../src/scene.js"></script><script src="app.js"></script>
+<script src="../src/chibi.js"></script><script src="../src/room.js"></script><script src="../src/building.js"></script><script src="../src/town.js"></script><script src="../src/world.js"></script><script src="../src/scene.js"></script><script src="app.js"></script>
 </body></html>

@@ -200,7 +200,7 @@ def('clinic', 'Clinic', 'Buildings', 5, 4, 600, () => {
   return s + board(.7, 3.95, 506, 3.6, 66, '', t, 38) + keep(onL(2.85, 4.13, 526, text('Clinic', 38)) + onL(1.3, 4.13, 539, X(.6)));
 });
 
-def('flats', 'Apartments', 'Buildings', 4, 5, 860, () => {
+def('flats', 'Balcony apartments', 'Homes', 4, 5, 860, () => {
   const c = '#cdbcd8', t = '#8a6a9a', H = 215; let s = shade(4, .4, .8, 4.8) + walls(4, 5, H * 3 + 40, c, { plinth: t });
   s += doorL(1.45, 5, '#c26f62', 1.1, 184) + winL(.3, 1.1, 84, 180, 5, { box: 1, curtain: CREAM }) + winL(2.95, 3.75, 84, 180, 5, { box: 2, curtain: CREAM }) + awnL(1.3, 2.7, 5, 226, '#c26f62', { n: 4, d: .7, dr: 38 });
   for (let k = 1; k < 3; k++) { const z = 40 + k * H; s += winL(.35, 1.2, z + 60, z + 160, 5, { box: k, curtain: CREAM, on: k === 1 }); s += face(FL(1.82, 3.52, z + 4, z + 170, 5), CREAM) + face(FL(1.9, 3.44, z + 10, z + 162, 5), glass(k === 2), { in: flat(FL(1.9, 2.15, z, z + 170, 5), '#f0c4bb') + flat(FL(3.2, 3.44, z, z + 170, 5), '#f0c4bb') }) + mull(L([2.67, 5, z + 10], [2.67, 5, z + 162]));
@@ -211,7 +211,7 @@ def('flats', 'Apartments', 'Buildings', 4, 5, 860, () => {
   const z = H * 3 + 40; return s + flatRoof(4, 5, z, [[.6, .6], [1.6, .6], [.6, 1.6], [1.6, 1.6]].map(p => line(L([p[0], p[1], z], [p[0], p[1], z + 40]), INK, 7)).join('') + cyl(1.1, 1.1, z + 40, .72, 84, '#c98d70', { top: '#b98a7c' }) + acUnit(2.6, .6, z) + box(.6, 3.4, z, 2.4, .6, 22, WOOD, { t: '#8a6a58' }) + [0, 1, 2, 3, 4].map(i => g(.85 + i * .47, 3.7, z + 20, tuft(LEAF[i % 3], 12))).join(''));
 });
 
-def('cottage', 'Cottage', 'Buildings', 4, 4, 540, () => {
+def('cottage', 'Cottage', 'Homes', 4, 4, 540, () => {
   const c = '#f3e6d2', t = '#6d86ab'; let s = face(FT(-.4, -.3, 5, 5.5), '#b7cb97', { w: 2.2, in: flat(FT(2.5, 4, 3.3, 5.6), '#f0dfc4') }) + shade(4, .4, .7, 3.6) + walls(4, 4, 300, c, { plinth: '#a29cb0' });
   s += winL(.4, 1.5, 90, 190, 4, { box: 1, curtain: '#f0c4bb' }) + doorL(2.3, 4, '#c26f62', 1.1, 186) + gablet(2.1, 4, 236) + winR(.5, 1.6, 90, 190, 4, { box: 1, curtain: '#f0c4bb' }) + winR(2.4, 3.5, 90, 190, 4, { box: 1, curtain: '#f0c4bb' });
   s += gable(4, 4, 300, 165, t, c) + (() => { const p = iso(4, 2, 352); return `<g transform="matrix(1 -.5 0 1 ${p[0]} ${p[1]})">${form('M-25 0a25 25 0 1 1 50 0a25 25 0 1 1-50 0Z', CREAM, { w: 2.6 })}${form('M-17 0a17 17 0 1 1 34 0a17 17 0 1 1-34 0Z', glass(), { w: 2.2 })}${line('M-17 0H17M0 -17V17', INK, 3)}</g>`; })();
@@ -291,9 +291,9 @@ function car(c = '#c26f62', back, taxi) {
   return flat(FT(-.05, .1, 3.05, 1.5), SH, .24) + extrude(pts, 0, y, c, { in: flat(FL(0, 3, 10, 26, y), dk(c, .25)) + line(L([0, y, 46], [2.9, y, 42]), dk(c, .3), 1.8) + line(L([back ? 1.71 : 1.27, y, 26], [back ? 1.71 : 1.27, y, 64]), dk(c, .4), 1.8) }) + face(q(w1), G2, { w: 2.2 }) + face(q(w2), G2, { w: 2.2 }) + wheel(.62, y) + wheel(2.3, y) +
     keep([.22, 1.08].map((yy, i) => dot(...iso(2.92, yy, 38), 7, INK, 8) + dot(...iso(2.92, yy, 38), 5, li[i], 6)).join('')) + box(2.9, .1, 12, .06, 1.1, 9, '#d8d2d6') + onR(2.96, .65, 22, form('M-13 -7H13V5H-13Z', CREAM, { w: 1.8 })) + (taxi ? box(1.05, .45, 105, .5, .4, 18, '#eec27e') + keep(onL(1.3, .85, 108, text('TAXI', 11, INK, { plain: 1 }))) : '');
 }
-function van(c = '#7fa3bf', back) {
+function van(c = '#7fa3bf', back, plain) {
   const y = 1.45, G2 = night ? '#7f8fb4' : '#b7dbe0', pts = back ? [[0, 14], [0, 62], [.5, 70], [.8, 116], [1, 124], [3.4, 124], [3.4, 14]] : [[0, 14], [0, 124], [2.45, 124], [2.65, 116], [3.1, 72, G2], [3.4, 62], [3.4, 14]], q = a => P(...a.map(p => [p[0], y, p[1]]));
-  let s = flat(FT(-.05, .1, 3.5, 1.65), SH, .24) + extrude(pts, 0, y, c, { side: c, in: flat(FL(0, 3.5, 10, 28, y), dk(c, .25)) + flat(FL(back ? 1.1 : 0, back ? 3.4 : 2.2, 40, 112, y), lt(c, .55)) }) + face(q(back ? [[.62, 74], [.85, 110], [1.05, 114], [1.05, 74]] : [[2.3, 74], [2.3, 114], [2.55, 110], [2.86, 74]]), G2, { w: 2.2 }) + `<g>${onL(back ? 2.2 : 1.1, y, 62, `<g transform="scale(1.1)">${TOY[2]}</g>`)}</g>` + wheel(.7, y, 18) + wheel(2.7, y, 18);
+  let s = flat(FT(-.05, .1, 3.5, 1.65), SH, .24) + extrude(pts, 0, y, c, { side: c, in: flat(FL(0, 3.5, 10, 28, y), dk(c, .25)) + (plain ? '' : flat(FL(back ? 1.1 : 0, back ? 3.4 : 2.2, 40, 112, y), lt(c, .55))) }) + face(q(back ? [[.62, 74], [.85, 110], [1.05, 114], [1.05, 74]] : [[2.3, 74], [2.3, 114], [2.55, 110], [2.86, 74]]), G2, { w: 2.2 }) + (plain ? '' : `<g>${onL(back ? 2.2 : 1.1, y, 62, `<g transform="scale(1.1)">${TOY[2]}</g>`)}</g>`) + wheel(.7, y, 18) + wheel(2.7, y, 18);
   return s + (back ? line(L([3.4, .72, 24], [3.4, .72, 114]), INK, 2.2) + keep([.12, 1.32].map(v => dot(...iso(3.4, v, 44), 6, '#a5524d', 9)).join('')) : keep([.24, 1.2].map(v => dot(...iso(3.4, v, 44), 7, INK, 8) + dot(...iso(3.4, v, 44), 5, '#fff1c4', 6)).join(''))) + box(3.38, .08, 12, .07, 1.3, 10, '#d8d2d6');
 }
 function bus(c = '#eec27e', back) {
@@ -334,6 +334,7 @@ const bounds = id => { const a = A[id], m = a.pad ? 40 : 90; return [600 - a.d *
 const svg = (id, o = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bounds(id).join(' ')}"${o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ''}>${asset(id, o)}</svg>`;
 /* move drawn art by tiles */
 const place = (x, y, s) => `<g transform="translate(${Math.round((x - y) * 70 * 10) / 10} ${Math.round((x + y) * 35 * 10) / 10})">${s}</g>`;
-const api = { A, asset, svg, bounds, place, run, tint, T, art: { car, van, bus, lamp, bin, post, hydrant, signal, bike, benchAt, busStop, hedge, bed, pave, dash, zebra, kerb, flat, FT, ROAD, blob, g, box, L, person, INK } };
+const kit = { def, isNight: () => night, glass, keep, FL, FR, FT, flat, shade, g, onL, onR, text, cyl, extrude, wheel, bricks, walls, flatRoof, gable, mull, winL, winR, doorL, doorR, awnL, awnR, board, acUnit, steam, crate, umbrella, trunk, crown, bed, fountain, lamp, bin, swings, slide, picnic, car, van, stool, pot, tuft, flower, blob, person, GOODS, TOY, CREAM, WOOD, DARK, STEEL, LEAF, GLOW, SKY, SH, ROAD, PAVE };
+const api = { kit, A, asset, svg, bounds, place, run, tint, T, art: { car, van, bus, lamp, bin, post, hydrant, signal, bike, benchAt, busStop, hedge, bed, pave, dash, zebra, kerb, flat, face, line, dk, FL, FR, FT, ROAD, blob, g, box, L, person, INK } };
 if (node) module.exports = api; else root.Town = api;
 })(typeof window !== 'undefined' ? window : globalThis);

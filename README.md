@@ -14,7 +14,7 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
-- **Town** (`town/`): 36 assets assembled into a moving town, by day or evening, with each asset also shown on its own.
+- **Town** (`town/`): 67 assets assembled into a moving world (town, homes, river, hills, beach, sea and island), by day or evening, with each asset also shown on its own.
 - **Character creator** (`creator/`): skin, face, hair, outfit, accessories, name, age, career and traits, with four directions and a walk cycle.
 - **Corner shop** (`corner-shop/`): a café, bakery, florist or bookshop with an apartment above, a look-inside view and evening light.
 
@@ -26,7 +26,8 @@ npx serve .
 | `src/room.js` | Isometric helpers and the bedroom |
 | `src/building.js` | The corner shop, apartment and street props |
 | `src/town.js` | Town assets: buildings, park, trees, roads, street items and vehicles |
-| `src/scene.js` | Town layout, traffic and people |
+| `src/world.js` | Homes, hospital, police station, mountain, lake, pond, river, beach, sea, ocean, island and boats |
+| `src/scene.js` | World layout, traffic and people |
 | `assets/town` | Every town asset as SVG, day and evening |
 | `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
 | `assets/characters/sprites` | Eight ready characters, four directions, idle plus eight walk frames |
@@ -49,7 +50,7 @@ const Town = require('./src/town.js');
 const svg = Town.svg('bakery', { night: true });
 ```
 
-`Object.keys(Town.A)` lists every asset id, and each entry has its footprint in tiles (`w`, `d`). In a page, load `chibi.js`, `room.js`, `building.js` and `town.js` in that order and use the global `Town`.
+`Object.keys(Town.A)` lists every asset id, and each entry has its footprint in tiles (`w`, `d`). In a page, load `chibi.js`, `room.js`, `building.js`, `town.js` and `world.js` in that order and use the global `Town`. In Node, also `require('./src/world.js')` to add the homes and landscapes.
 
 ## Regenerate the SVG files
 
