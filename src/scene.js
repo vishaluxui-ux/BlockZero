@@ -117,14 +117,17 @@ function step(dt) {
     const { dir, stops, ax } = c.lane, lo = ax === 'x' ? -7 : Y0 - 6, hi = (ax === 'x' ? X1 : Y1) + 5, span = hi - lo, front = dir > 0 ? c.p + c.len : c.p; let room = 99;
     if (go !== ax) for (const s of stops) { const d = (s - front) * dir; if (d >= -.05) room = Math.min(room, d); }
     for (const o of CARS) if (o !== c && o.lane === c.lane) { let d = dir > 0 ? o.p - front : front - (o.p + o.len); if (d < -c.len) d += span; if (d > -.4) room = Math.min(room, d - .9); }
+    const b = api.blocker; if (b) { const [along, side] = ax === 'x' ? b : [b[1], b[0]], d = (along - front) * dir; if (side > c.lane.at - .2 && side < c.lane.at + 1.6 && d > -.2 && d < 6) room = Math.min(room, d - .9); }
     const want = Math.max(0, Math.min(3, room * 1.6)); c.v += Math.max(-9 * dt, Math.min(3 * dt, want - c.v)); if (room <= .02) c.v = 0; c.p += c.v * dt * dir;
     if (c.p > hi) c.p -= span; if (c.p < lo) c.p += span;
   }
-  for (const w of WALK) { w.x += w.d * dt * .8; if (w.x > w.x1) w.d = -1; if (w.x < w.x0) w.d = 1; }
+  for (const w of WALK) { if (w.stop) continue; w.x += w.d * dt * .8; if (w.x > w.x1) w.d = -1; if (w.x < w.x0) w.d = 1; }
 }
 const edge = c => { const y = c.lane.ax === 'y', end = y ? Y1 : X1, lo = c.p - (y ? Y0 : -.4), hi = end - (c.p + c.len); return Math.max(0, Math.min(1, Math.min(lo, hi) / 1.2 + .1)); };
 /* show another city: plain data as kept by Land */
 const setCity = c => { city = c; X1 = XL + ZW * c.zones; };
-const api = { light, ORDER, LOTS, SPOTS, layer, slot, step, CARS, WALK, V, edge, setCity, sites, get X1() { return X1; }, Y0, Y1 };
+/* pieces for js/city.js, which draws the same world on a canvas and lets the player walk in it */
+const parts = { ROWS, PROPS, around, ownLamps, deck, parapet, topOf, ground, RX, RY, RV, YT, YS };
+const api = { parts, blocker: null, light, get time() { return clock; }, ORDER, LOTS, SPOTS, layer, slot, step, CARS, WALK, V, edge, setCity, sites, get X1() { return X1; }, Y0, Y1 };
 if (node) module.exports = api; else root.Scene = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,8 @@
 # BlockZero
 
-Art kit and first screens for BlockZero, a cozy 2.5D daily life simulator for the browser. Everything is drawn in code as layered isometric SVG, with no 3D models and no build step.
+Art kit, first screens and a playable demo for BlockZero, a cozy 2.5D daily life simulator for the browser. Everything is drawn in code as layered isometric SVG, with no 3D models and no build step.
+
+![The playable home, with the real town around it](assets/play/preview.png)
 
 ![The BlockZero town](assets/town/preview.png)
 
@@ -16,6 +18,7 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
+- **Play** (`play/`): live a day in the game. Click things at home to use them (cook, eat, shower, nap, read, play guitar, call a friend, work), look after six needs and the mood, then walk into town, stop at red lights and step into 13 places. Has coins, gems, a profile, neighbours with scripted chat, a town map and a daily challenge that is the same for everyone on a UTC day. Coins, prices and rewards are placeholders, and nothing is saved between visits yet. `play/index.html#components` shows every interface piece.
 - **Town** (`town/`): a moving world (town, homes, river, hills, beach, sea and island), by day or evening, with each asset also shown on its own.
 - **Buy land** (in the town page): buy plots of seven kinds, build on them, and expand the city with up to four new districts. Coins, prices and amounts are placeholders. The city is saved in the browser.
 - **Real estate** (in the town page): 30 assets such as plots, For Sale signs, fences, a land office, a crane and a digger.
@@ -30,6 +33,11 @@ npx serve .
 
 | Folder | Contents |
 | --- | --- |
+| `play/js/app.js` | The game screen: clock, queue of actions, rewards, travel, map |
+| `play/js/flat.js`, `inside.js` | The home and the 13 places: walking, poses, what each thing does |
+| `play/js/city.js`, `path.js` | The live town on a canvas, also drawn around every room, and finding a way on foot |
+| `play/js/ui.js`, `icons.js` | The interface pieces and icons: plain data in, HTML or SVG out |
+| `play/js/data.js`, `talk.js` | Sample player, neighbours, prices, mood formula, daily challenge and chat lines |
 | `src/chibi.js` | Character drawing: a config object in, SVG out |
 | `src/room.js` | Isometric helpers and the bedroom |
 | `src/building.js` | The corner shop, apartment and street props |
@@ -42,9 +50,11 @@ npx serve .
 | `src/land.js` | Plots, signs, fences and building-site pieces, and the rules for buying land and growing the city |
 | `src/build.js` | Walls, windows and doors |
 | `src/decor.js` | Lights, fans, indoor and outdoor plants, garden pieces and stairs |
+| `src/letters.js` | Letters of the town signs as outlines, for the canvas |
 | `src/house.js` | The house as plain data, and its drawing floor by floor and from outside |
 | `src/floors.js` | 32 floor patterns that fill any room |
 | `src/interiors.js` | Furnished rooms built from the home items |
+| `assets/icons` | The interface icons as SVG; `plain/` has them without the cream edge |
 | `assets/inside` | The insides, day and evening, their fittings and the floorings, as SVG |
 | `assets/build` | Walls, windows, doors, floorings, lights, fans, plants, stairs, roofs and the show home, as SVG |
 | `assets/home` | Every home item in each colour and state, and the rooms, as SVG |
@@ -52,6 +62,7 @@ npx serve .
 | `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
 | `assets/characters/sprites` | Eight ready characters, four directions, idle plus eight walk frames |
 | `assets/buildings` | Four shops, roof on or off, day or evening |
+| `fonts` | Mochiy Pop One and M PLUS Rounded 1c (Latin), under the SIL Open Font License |
 | `tools` | Scripts that regenerate the SVG files |
 
 ## Use a character in code
@@ -90,6 +101,7 @@ node tools/export-town.js assets/town
 node tools/export-home.js assets/home
 node tools/export-inside.js assets/inside
 node tools/export-build.js assets/build
+node tools/export-icons.js assets/icons
 ```
 
 ## Drawing rules

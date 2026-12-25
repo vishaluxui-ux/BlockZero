@@ -73,6 +73,6 @@ function room(id, o = {}) {
 }
 const bounds = id => { const { w, d } = ROOMS[id]; return [600 - d * 70 - 40, 330 - H - 40, (w + d) * 70 + 80, (w + d) * 35 + H + 110]; };
 const svg = (id, o = {}) => { const b = bounds(id); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}"${o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ''}>${room(id, o)}</svg>`; };
-const api = { ROOMS, room, bounds, svg };
+const api = { ROOMS, room, bounds, svg, parts: { shell, draw, size } };
 if (node) module.exports = api; else root.Interiors = api;
 })(typeof window !== 'undefined' ? window : globalThis);

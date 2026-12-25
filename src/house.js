@@ -146,6 +146,6 @@ function sample() {
   h.garden = things([['mango-tree', 11.6, 1, {}], ['rose-bush', .3, 8.4, { c: PK }], ['hydrangea', 1.7, 8.4, {}], ['garden-post', 3.2, 9.2, {}], ['garden-post', 6.2, 9.2, {}], ['marigolds', 6.9, 8.3, {}], ['sunflowers', 8.7, 8.3, {}], ['garden-set', .8, 9.9, {}], ['veg-patch', 11.6, 6.6, {}], ['tulsi-planter', 7.4, 10.4, {}], ['bougainvillea', 10.3, 3.2, F], ['banana-plant', 11.9, 3.6, {}], ['lotus-bowl', 9.4, 10.2, {}], ['lavender', 11.2, 9.4, {}], ['string-posts', 10.4, 11, {}]]);
   return h;
 }
-const api = { H, RISE, LAWN, NAMES, LAYOUTS, ROOFS, ROOFC, rects, roomAt, size, onWall, lit, base, level, outside, onLawn, levelBox, outBox, svg, roofSvg, empty, sample, uid };
+const api = { H, RISE, LAWN, NAMES, LAYOUTS, ROOFS, ROOFC, rects, roomAt, size, onWall, lit, base, level, outside, onLawn, levelBox, outBox, svg, roofSvg, empty, sample, uid, parts: { shellOf, innerWalls, boxesOf, wallPos, tagged, art } };
 if (node) module.exports = api; else root.House = api;
 })(typeof window !== 'undefined' ? window : globalThis);

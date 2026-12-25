@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BlockZero</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="ui.css">
+</head><body data-build="../builder/index.html" data-map="../town/index.html">
+<main id="game">
+  <div id="around" aria-hidden="true"></div>
+  <div class="scene" id="home"><div class="pins" id="homepins"></div></div>
+  <div class="scene" id="street" hidden><div class="pins" id="streetpins"></div></div>
+  <div class="scene" id="room" hidden><div class="pins" id="roompins"></div></div>
+  <div id="hud">
+    <div class="glass" id="top"><h1>BlockZero</h1><div class="clock" id="clock" role="group" aria-label="Game time"></div><div id="daily"><div id="daybtn"></div><section class="glass" id="day" aria-label="Daily challenge" hidden></section></div><i class="gap"></i><div id="money" style="display:flex"></div><button class="btn" id="kitbtn" data-a="kit" aria-label="See all UI pieces"><svg class="gly" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>All UI pieces</span></button></div>
+    <div id="left"><section class="glass" id="side" aria-label="Character and needs"><div id="who"></div><div id="needs" data-a="side"></div><button id="fold" data-a="side"></button></section></div>
+    <div id="right"><section class="glass" id="panel" aria-label="Details" tabindex="-1" hidden></section></div>
+    <section class="glass chat" id="chat" aria-label="Neighbours chat"></section>
+    <div id="low">
+      <div id="mid"><div id="queue" aria-label="Doing now and next"></div><nav class="glass dock" id="dock" aria-label="Menu"></nav></div>
+      <div id="go"></div>
+    </div>
+  </div>
+  <div class="glass menu" id="menu" role="dialog" tabindex="-1" hidden></div>
+  <div id="toasts" role="status"></div>
+  <section id="map" class="glass" aria-label="Town map" hidden></section>
+  <div id="curtain" aria-hidden="true"></div>
+  <div id="kit" hidden></div>
+  <dialog class="glass" id="dlg" aria-label="Choose a gift"></dialog>
+</main>
+<script src="../src/chibi.js"></script><script src="js/icons.js"></script><script src="js/data.js"></script><script src="js/talk.js"></script><script src="js/ui.js"></script><script src="../src/room.js"></script><script src="../src/building.js"></script><script src="../src/town.js"></script><script src="../src/home.js"></script><script src="../src/floors.js"></script><script src="../src/build.js"></script><script src="../src/decor.js"></script><script src="../src/house.js"></script><script src="../src/world.js"></script><script src="../src/sacred.js"></script><script src="../src/interiors.js"></script><script src="../src/places.js"></script><script src="../src/land.js"></script><script src="../src/scene.js"></script><script src="../src/letters.js"></script><script src="js/path.js"></script><script src="js/flat.js"></script><script src="js/city.js"></script><script src="js/inside.js"></script><script src="js/app.js"></script>
+</body></html>
