@@ -1,9 +1,9 @@
-/* The BlockZero world (hills, town, river, new district, beach and sea): where each asset stands, which layer it is drawn in, and the traffic and people moving between layers. */
+/* The BlockZero world (hills, town, river, new district, heritage quarter, beach and sea): where each asset stands, which layer it is drawn in, and the traffic and people moving between layers. */
 (function (root) {
-const node = typeof module !== 'undefined', T = node ? require('./town.js') : root.Town, W = node ? require('./world.js') : root.World, C = node ? require('./chibi.js') : root.Chibi, { iso, L } = node ? require('./room.js') : root.Room;
+const node = typeof module !== 'undefined', T = node ? require('./town.js') : root.Town, W = node ? require('./world.js') : root.World, D = node ? require('./sacred.js') : root.Sacred, C = node ? require('./chibi.js') : root.Chibi, { iso, L } = node ? require('./room.js') : root.Room;
 const { place, art: a } = T, w = W.art, { GRASS, SAND, SEA, DEEP, EARTH } = W.C;
 /* world edges, the pavement line of the town, the waterline and the river strip */
-const X1 = 78, Y0 = -20, YT = 34.8, YS = 39.8, Y1 = 58, RV = [34.4, 40.9], RX = [[15.2, 19.2], [57, 61]], RY = [[8.4, 12.4], [22.4, 26.4]];
+const X1 = 120, Y0 = -20, YT = 34.8, YS = 39.8, Y1 = 58, RV = [34.4, 40.9], RX = [[15.2, 19.2], [57, 61]], RY = [[8.4, 12.4], [22.4, 26.4]];
 const LOTS = [
   ['office', 1, 1.6, 1], ['theatre', 7.4, .6, 1], ['factory', 21, 1.6, 1], ['flats', 29.7, 1.6, 1],
   ['park', .4, 13.6, 2], ['coffee', 9.2, 16.6, 2], ['bakery', 21.2, 16.6, 2], ['toys', 28.4, 16.6, 2],
@@ -11,6 +11,10 @@ const LOTS = [
   ['hospital', 41.5, 1.1, 1], ['police', 50.6, 1.4, 1], ['brick', 62, 2, 1], ['tower', 67, 2, 1], ['containers', 72.6, 1.8, 1],
   ['garden', 41.3, 13, 2], ['rowhouses', 50.4, 15.6, 2], ['courtyard', 61.8, 14, 2], ['villa', 70.5, 13.4, 2],
   ['bungalow', 41.6, 28.1, 3], ['terrace', 51, 28.2, 3], ['rowhouses', 62.2, 28.4, 3], ['cottage', 71.4, 28.6, 3],
+  ['temple-south', 80.6, 12.9, 2], ['temple-north', 91, 12.9, 2], ['temple-jain', 99.6, 12.9, 2], ['masjid', 109.6, 12.9, 2],
+  ['fort-red', 80.4, .2, 1], ['statue-buddha', 97.4, 2.6, 1], ['statue-christ', 105.4, 2.6, 1], ['statue-mahavir', 113, 2.6, 1],
+  ['deepstambh', 82.6, 29.6, 3], ['statue-ganesha', 88.4, 29.2, 3], ['statue-nandi', 95, 29.6, 3], ['deepstambh', 101.4, 29.6, 3],
+  ['pagoda', 88, -19.8, 0], ['fort-hill', 79.8, -12.9, 0], ['stupa', 93.6, -9.8, 0], ['church', 103.2, -10, 0], ['temple-mahavir', 109.6, -12, 0],
   ['mountain', .6, -18.6, 0], ['lake', 21.5, -15.6, 0], ['pond', 42.4, -19.4, 0], ['farmhouse', 42, -8.6, 0], ['aframe', 65.6, -7.2, 0], ['mountain', 65.4, -19.4, 0],
   ['beach', 21.6, 35, 4], ['island', 2.6, 45.6, 4], ['lighthouse', 50.4, 46.4, 4], ['houseboat', 65, 42.6, 4], ['ferry', 24, 52, 4], ['sailboat', 41.6, 47.6, 4]
 ];
@@ -29,6 +33,12 @@ const ROWS = {
   3: [tree('blossom', 13.6, 28.6), tree('oak', 13.6, 31.8), tree('oak', 19.5, 28.8), tree('blossom', 19.5, 32), tree('maple', 28, 28.4), tree('oak', 27.9, 31.4), tree('maple', 48.7, 28.2), tree('oak', 48.8, 31.6), tree('blossom', 55.9, 32), tree('oak', 69.4, 29), tree('blossom', 69.4, 32.2), tree('maple', 77 - .1, 32)],
   4: [palm(1, 36), palm(4, 37.4, .9), palm(12.8, 36), palm(20, 36.6, .9), palm(33, 36.4), palm(42, 36.2, .95), palm(46, 37, .85), palm(55.6, 36.4), palm(62, 36.6, .9), palm(76, 36), palm(73, 37.2, .85), put(7, 35.2, () => w.hut(0, 0, '#d98d94')), put(9.2, 35.2, () => w.hut(0, 0, '#8dbdb8')), put(6, 37.5, () => w.towel(0, 0, '#7fa3bf') + w.parasol(-.3, .4, '#d98d94')), put(10, 37.6, () => w.towel(0, 0, '#a9b98a') + w.parasol(-.3, .4, '#eec27e')), put(43.6, 37.4, () => w.towel(0, 0, '#d98d94') + w.parasol(-.3, .4, '#7f9b7c')), put(48.6, 35.3, () => w.hut(0, 0, '#eec27e')), put(50.8, 35.3, () => w.hut(0, 0, '#a48db3')), put(52.6, 37.4, () => w.castle(.4, .4)), put(65.6, 37.3, () => w.towel(0, 0, '#eec27e') + w.parasol(-.3, .4, '#c26f62')), put(70, 38.3, () => w.jetty(0, 0, 4.4)), put(33.4, 42, () => w.rowboat()), put(72, 45.2, () => w.sailboat('#5f9b98')), put(31, 44.4, () => w.sailboat('#6d86ab')), put(46, 43.6, () => w.buoy(0, 0)), put(27.6, 47, () => w.fish(0, 0)), put(74, 51, () => w.fish(0, 0)), put(67, 53, () => w.whale(0, 0)), put(54.4, 53.6, () => w.buoy(0, 0))]
 };
+/* the heritage quarter: gardens around the statues, trees by the temples, palms on its beach */
+ROWS[0].push(...[[97, -17], [101, -15.6], [106, -17.4], [110, -15.4], [115, -17], [118.4, -14], [84, -17.4], [80.6, -16]].map((p, i) => pine(p[0], p[1], .85 + i % 3 * .12)), tree('blossom', 101.6, -1.9), tree('oak', 92.4, -1.9), tree('blossom', 118.4, -1.8));
+ROWS[1].push(tree('blossom', 95, .8), tree('oak', 95, 5.4), tree('maple', 101.6, 1), tree('blossom', 101.6, 5.2), tree('oak', 109.4, 1), tree('maple', 109.4, 5.4), tree('blossom', 117.6, 1), tree('oak', 117.6, 5.4));
+ROWS[2].push(tree('poplar', 78.6, 14), tree('poplar', 78.6, 19));
+ROWS[3].push(tree('oak', 80.4, 31.8), tree('blossom', 85.6, 28), tree('oak', 86, 32), tree('blossom', 92.6, 28), tree('maple', 92.6, 32), tree('oak', 99.4, 28), tree('blossom', 104.6, 32), tree('maple', 106, 28.4), tree('oak', 110, 31.6), tree('blossom', 113, 28.2), tree('maple', 117.6, 31.4), put(108, 29.8, () => D.plaza(0, 0, 2.4, 2.4) + D.pennant(1.2, 1.2, 0, '#e59a5c', 2)));
+ROWS[4].push(palm(80.6, 36.4), palm(86, 37.2, .9), palm(94, 36, .95), palm(103, 37, .9), palm(110, 36.2), palm(117, 37, .9), put(90, 35.4, () => w.hut(0, 0, '#eec27e')), put(98, 37.4, () => w.towel(0, 0, '#a9b98a') + w.parasol(-.3, .4, '#7fa3bf')));
 const at = (x, y, f) => [x, y, f], one = f => () => f(.2, .1);
 const PROPS = {
   a: [at(.6, 8, one(a.lamp)), at(3, 7.9, one(a.post)), at(6.6, 8, one(a.lamp)), at(12.6, 8, one(a.lamp)), at(14.7, 7.9, one(a.signal)), at(20, 8, one(a.lamp)), at(23, 7.95, () => a.bike(.6, .1)), at(27, 8, one(a.lamp)), at(29, 7.9, one(a.bin)), at(33.4, 8, one(a.lamp)), put(34.4, 8.4, () => w.railL(0, 6.5, .05, 0, 40, '#f8f0e2')), at(43, 8, one(a.lamp)), at(49.6, 8, one(a.lamp)), at(56.5, 7.9, one(a.signal)), at(64, 8, one(a.lamp)), at(71, 8, one(a.lamp)), at(74, 7.9, one(a.bin))],
@@ -37,6 +47,7 @@ const PROPS = {
   d: [at(1, 26.5, one(a.lamp)), at(3.4, 26.5, () => a.busStop()), at(10.6, 26.5, one(a.lamp)), at(19.5, 26.6, one(a.signal)), at(22.5, 26.5, one(a.lamp)), at(26, 26.5, one(a.hydrant)), at(30, 26.5, one(a.lamp)), put(34.4, 26.35, () => w.railL(0, 6.5, .05, 0, 40, '#f8f0e2')), at(44, 26.5, one(a.lamp)), at(52, 26.5, one(a.lamp)), at(61.3, 26.6, one(a.signal)), at(63.4, 26.5, () => a.busStop()), at(74, 26.5, one(a.lamp))],
   e: [at(.5, 34.3, one(a.lamp)), at(8, 34.25, one(a.lamp)), at(14.5, 34.3, one(a.lamp)), at(20.2, 34.3, one(a.lamp)), at(28, 34.3, one(a.lamp)), at(43, 34.3, one(a.lamp)), at(50, 34.3, one(a.lamp)), at(64, 34.3, one(a.lamp)), at(72, 34.3, one(a.lamp))]
 };
+for (const [n, y] of [['a', 8], ['b', 12.5], ['c', 22], ['d', 26.5], ['e', 34.3]]) PROPS[n].push(...[79, 90, 98.7, 108.6, 118.8].map(x => at(x, y, one(a.lamp))));
 function ground() {
   const { pave, dash, zebra, kerb, flat, FT, FL, FR, face, line, ROAD } = a, blocks = [], edge = '#4b3832';
   const xs = [[-.4, RX[0][0]], [RX[0][1], RV[0]], [RV[1], RX[1][0]], [RX[1][1], X1]], ys = [[-.4, RY[0][0]], [RY[0][1], RY[1][0]], [RY[1][1], YT]];
@@ -44,17 +55,17 @@ function ground() {
   /* the sides of the slab, then hills, streets, sand and sea */
   let s = face(FL(-.4, X1, -44, 0, Y1), '#4f86a8', { w: 3 }) + [[Y0, -.4, EARTH], [-.4, YT, '#cdbfb8'], [YT, YS, '#d8bf92'], [YS, 50, '#7db4c0'], [50, Y1, '#4f86a8']].map(q => flat(FR(q[0], q[1], -44, 0, X1), a.dk(q[2], .2))).join('') + line(L([X1, Y0, 0], [X1, Y0, -44], [X1, Y1, -44], [X1, Y1, 0]), edge, 3);
   s += flat(FT(-.4, Y0, X1, 0), GRASS) + flat(FT(-.4, -.4, X1, YT), ROAD) + flat(FT(-.4, YT, X1, Y1), SAND) + flat(FT(RV[0], -.4, RV[1], YT), GRASS);
-  s += w.grassMarks(-.4, Y0, 78, 19.4, 120) + w.grassMarks(34.4, 0, 1.2, 34, 12) + w.grassMarks(39.8, 0, 1.1, 34, 12);
+  s += w.grassMarks(-.4, Y0, X1, 19.4, 185) + w.grassMarks(34.4, 0, 1.2, 34, 12) + w.grassMarks(39.8, 0, 1.1, 34, 12);
   const N = 110, len = YS + 1 - Y0, side = x => Array.from({ length: N + 1 }, (_, i) => { const y = Y0 + len * i / N; return [x + Math.sin((y + 14) * .52) * .22, y]; });
   s += w.stream(side(35.9), side(39.5), Array.from({ length: 38 }, (_, i) => a.g(37.7 + (w.rnd(i + 3) - .5) * 1.8, Y0 + .8 + i * 1.58, 0, line('M20 -10Q8 -8 0 0T-20 10', '#ffffff', 3.4))).join(''));
-  s += w.shore(-.4, X1, YS, Y1, 1) + flat(w.pathOf([...w.coast(-.4, X1, 50, .5, 2, 90), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', '#74aec5') + flat(w.pathOf([...w.coast(-.4, X1, 52, .5, 4, 90), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', DEEP);
-  s += w.wavelets(0, 42, 77, 8, 60) + w.wavelets(0, 52, 77, 5.6, 45, '#9cc9dc', 1.2);
+  s += w.shore(-.4, X1, YS, Y1, 1) + flat(w.pathOf([...w.coast(-.4, X1, 50, .5, 2, 140), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', '#74aec5') + flat(w.pathOf([...w.coast(-.4, X1, 52, .5, 4, 140), [X1, Y1], [-.4, Y1]].map(p => iso(...p))) + 'Z', DEEP);
+  s += w.wavelets(0, 42, X1 - 1, 8, 92) + w.wavelets(0, 52, X1 - 1, 5.6, 70, '#9cc9dc', 1.2);
   /* roads over the river, through the hills and out across the sea */
   for (const [y0, y1] of RY) s += flat(FL(RV[0], RV[1], -16, 0, y1), '#8d8390') + face(FT(RV[0], y0, RV[1], y1), ROAD);
   for (const [x0, x1] of RX) { s += face(FT(x0, Y0, x1, -.4), ROAD) + face(FT(x0, YT, x1, YS - .4), ROAD); }
   s += blocks.map(b => pave(...b)).join('');
   /* lawns behind the shops and around the homes */
-  s += [[9, 13.9, 14, 16.3], [20.6, 13.9, 34.2, 16.3], [27.6, .2, 29.4, 6.4], [27.5, 28, 29, 33], [50.6, 13.2, 56.8, 15.4], [61.3, .1, 77.6, 1.7], [48.2, 28, 50, 33.4], [68.8, 28.2, 70.6, 33.4]].map(b => flat(FT(...b), GRASS)).join('');
+  s += [[9, 13.9, 14, 16.3], [20.6, 13.9, 34.2, 16.3], [27.6, .2, 29.4, 6.4], [27.5, 28, 29, 33], [50.6, 13.2, 56.8, 15.4], [61.3, .1, 77.6, 1.7], [48.2, 28, 50, 33.4], [68.8, 28.2, 70.6, 33.4], [94.6, .3, 119.5, 7.4], [80.2, 27.6, 119.5, 33.6]].map(b => flat(FT(...b), GRASS)).join('');
   const mids = RX.map(q => (q[0] + q[1]) / 2);
   for (const [y0, y1] of RY) { const m = (y0 + y1) / 2; s += dash(-.4, m, RX[0][0] - 1.6, m) + dash(RX[0][1] + 1.6, m, RX[1][0] - 1.6, m) + dash(RX[1][1] + 1.6, m, X1, m); for (const [x0, x1] of RX) s += zebra(x0 - 1.3, y0, 'x', 4) + zebra(x1 + .1, y0, 'x', 4) + zebra(x0, y0 - 1.3, 'y', 4) + zebra(x0, y1 + .1, 'y', 4); }
   for (const mx of mids) for (const [p, q] of [[Y0, 6.8], [14, 20.8], [28, YS - .6]]) s += dash(mx, p, mx, q);
@@ -86,8 +97,8 @@ const LANES = [
   { ax: 'y', dir: 1, at: 59.35, stops: [6.8, 20.8] }, { ax: 'y', dir: -1, at: 57.35, stops: [14, 28] }
 ];
 const V = { red: [2.95, b => a.car('#c26f62', b)], taxi: [2.95, b => a.car('#eec27e', b, 1)], green: [2.95, b => a.car('#a9b98a', b)], pink: [2.95, b => a.car('#e0a3a8', b)], cream: [2.95, b => a.car('#ead9bf', b)], blue: [2.95, b => a.car('#7fa3bf', b)], van: [3.45, b => a.van('#7fa3bf', b)], van2: [3.45, b => a.van('#7f9b7c', b)], bus: [5.3, b => a.bus('#eec27e', b)], ambulance: [3.45, b => w.ambulance(b)], police: [2.95, b => w.policeCar(b)] };
-const CARS = [['red', 0, 3], ['van', 0, 24], ['taxi', 1, 28], ['green', 1, 6], ['bus', 2, 2], ['pink', 2, 25], ['cream', 3, 30], ['van2', 3, 9], ['blue', 4, 2], ['green', 4, 17], ['red', 5, 31], ['cream', 5, 12], ['ambulance', 0, 46], ['pink', 0, 68], ['police', 1, 50], ['cream', 1, 70], ['blue', 2, 44], ['taxi', 2, 66], ['green', 3, 52], ['bus', 3, 70], ['cream', 4, 44], ['blue', 5, 50], ['blue', 6, -8], ['red', 6, 16], ['van', 6, 46], ['pink', 7, 4], ['van2', 7, 32], ['green', 7, 52]].map(([k, l, p]) => ({ kind: k, lane: LANES[l], p, len: V[k][0], v: 0 }));
-const WALK = [[0, 7.7, .4, 14, 1], [1, 7.75, 20.2, 33.6, -1], [2, 13.1, 1, 14, -1], [3, 13.1, 20.4, 33, 1], [4, 21.45, 1, 14, 1], [5, 21.55, 20.2, 33.8, -1], [6, 27.3, 8, 14.2, 1], [7, 27.3, 20.4, 33, -1], [0, 34, 1, 14, -1], [2, 34, 20.4, 28.6, 1], [3, 7.95, 4, 12, -1], [6, 21.75, 21, 32, 1], [4, 7.75, 42, 56, 1], [0, 13.1, 51, 56.4, -1], [2, 7.7, 62, 77, -1], [3, 21.6, 42, 56, -1], [6, 21.6, 62, 77, 1], [7, 27.3, 42, 56, 1], [5, 27.3, 66, 77, -1], [1, 34, 42, 56, 1], [4, 34, 62, 77, -1], [3, 37.2, 1.5, 5, 1], [0, 38, 43, 50, 1], [5, 38.2, 62.5, 69, -1]].map(([c, y, x0, x1, d], i) => ({ cfg: C.PRESETS[c], c, y, x0, x1, d, x: x0 + (x1 - x0) * ((i * .37 + .2) % 1), k: i % 8 }));
+const CARS = [['red', 0, 3], ['van', 0, 24], ['taxi', 1, 28], ['green', 1, 6], ['bus', 2, 2], ['pink', 2, 25], ['cream', 3, 30], ['van2', 3, 9], ['blue', 4, 2], ['green', 4, 17], ['red', 5, 31], ['cream', 5, 12], ['ambulance', 0, 46], ['pink', 0, 68], ['police', 1, 50], ['cream', 1, 70], ['blue', 2, 44], ['taxi', 2, 66], ['green', 3, 52], ['bus', 3, 70], ['cream', 4, 44], ['blue', 5, 50], ['blue', 6, -8], ['red', 6, 16], ['van', 6, 46], ['pink', 7, 4], ['van2', 7, 32], ['green', 7, 52], ['taxi', 0, 96], ['blue', 0, 112], ['red', 1, 92], ['pink', 1, 110], ['green', 2, 90], ['van', 2, 108], ['blue', 3, 88], ['bus', 3, 104]].map(([k, l, p]) => ({ kind: k, lane: LANES[l], p, len: V[k][0], v: 0 }));
+const WALK = [[0, 7.7, .4, 14, 1], [1, 7.75, 20.2, 33.6, -1], [2, 13.1, 1, 14, -1], [3, 13.1, 20.4, 33, 1], [4, 21.45, 1, 14, 1], [5, 21.55, 20.2, 33.8, -1], [6, 27.3, 8, 14.2, 1], [7, 27.3, 20.4, 33, -1], [0, 34, 1, 14, -1], [2, 34, 20.4, 28.6, 1], [3, 7.95, 4, 12, -1], [6, 21.75, 21, 32, 1], [4, 7.75, 42, 56, 1], [0, 13.1, 51, 56.4, -1], [2, 7.7, 62, 77, -1], [3, 21.6, 42, 56, -1], [6, 21.6, 62, 77, 1], [7, 27.3, 42, 56, 1], [5, 27.3, 66, 77, -1], [1, 34, 42, 56, 1], [4, 34, 62, 77, -1], [3, 37.2, 1.5, 5, 1], [0, 38, 43, 50, 1], [5, 38.2, 62.5, 69, -1], [1, 8, 81, 116, 1], [4, 8, 84, 112, -1], [2, 21.7, 80, 118, 1], [6, 21.75, 88, 117, -1], [7, 27.3, 80, 110, 1], [5, 13.1, 78.4, 80, 1]].map(([c, y, x0, x1, d], i) => ({ cfg: C.PRESETS[c], c, y, x0, x1, d, x: x0 + (x1 - x0) * ((i * .37 + .2) % 1), k: i % 8 }));
 let clock = 0;
 function light() { const t = clock % 19; return t < 8 ? 'x' : t < 11 ? '' : t < 16 ? 'y' : ''; }
 function step(dt) {

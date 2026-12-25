@@ -15,6 +15,8 @@ npx serve .
 ```
 
 - **Town** (`town/`): 67 assets assembled into a moving world (town, homes, river, hills, beach, sea and island), by day or evening, with each asset also shown on its own.
+- **Insides** (in the town page): 12 places to step into, from the coffee shop to the garden park, with 19 kinds of flooring to switch between. At night the lights are on everywhere except the theatre.
+- **Heritage quarter** (in the town page): temples, a masjid, a church, a stupa, a pagoda, two forts and statues.
 - **Home kit** (`home/`): 106 appliances and pieces of furniture with colours and on or open states, plus six furnished rooms.
 - **Character creator** (`creator/`): skin, face, hair, outfit, accessories, name, age, career and traits, with four directions and a walk cycle.
 - **Corner shop** (`corner-shop/`): a café, bakery, florist or bookshop with an apartment above, a look-inside view and evening light.
@@ -30,7 +32,11 @@ npx serve .
 | `src/world.js` | Homes, hospital, police station, mountain, lake, pond, river, beach, sea, ocean, island and boats |
 | `src/scene.js` | World layout, traffic and people |
 | `src/home.js` | Home items: fridges, TVs, laundry, cooling, sofas, tables, beds, bathroom, lights |
+| `src/sacred.js` | Temples, masjid, church, Buddhist places, forts and statues |
+| `src/places.js` | Shop, cinema, hospital, police, office, factory and garden fittings, and the inside of 12 places |
+| `src/floors.js` | 19 floor patterns that fill any room |
 | `src/interiors.js` | Furnished rooms built from the home items |
+| `assets/inside` | The insides, day and evening, their fittings and the floorings, as SVG |
 | `assets/home` | Every home item in each colour and state, and the rooms, as SVG |
 | `assets/town` | Every town asset as SVG, day and evening |
 | `assets/characters/parts` | Each hairstyle, garment and accessory as its own SVG |
@@ -72,6 +78,7 @@ node tools/export-characters.js assets/characters
 node tools/export-buildings.js assets/buildings
 node tools/export-town.js assets/town
 node tools/export-home.js assets/home
+node tools/export-inside.js assets/inside
 ```
 
 ## Drawing rules

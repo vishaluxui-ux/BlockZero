@@ -1,23 +1,35 @@
 /* Furnished rooms built from the home kit. Each room lists [item, x, y, options]; options: z (height on a wall),
    flip (stand against the left wall), c, on, back, top (things resting on it: [item, dx, dy, height, options]). */
 (function (root) {
-const node = typeof module !== 'undefined', C = node ? require('./chibi.js') : root.Chibi, R = node ? require('./room.js') : root.Room, Town = node ? require('./town.js') : root.Town, Home = node ? require('./home.js') : root.Home;
-const { line, dk, lt, INK } = C.lib, { iso, P, L, face } = R, { FL, FR, FT, flat, person, glass, isNight, CREAM } = Town.kit, H = 300;
-function shell(w, d, o) {
+const node = typeof module !== 'undefined', C = node ? require('./chibi.js') : root.Chibi, R = node ? require('./room.js') : root.Room, Town = node ? require('./town.js') : root.Town, Home = node ? require('./home.js') : root.Home, Floors = node ? require('./floors.js') : root.Floors;
+const { line, dk, lt, INK } = C.lib, { iso, P, L, face } = R, { FL, FR, FT, flat, person, glass, isNight, keep, CREAM } = Town.kit, H = 300;
+/* soft light: a warm patch on the floor, and a strip light high on a wall with its glow below */
+const pool = (x, y, r) => { const p = iso(x, y); return keep(`<radialGradient id="pool"><stop offset="0" stop-color="#fff3c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient><ellipse cx="${p[0]}" cy="${p[1]}" rx="${r}" ry="${r / 2}" fill="url(#pool)"/>`); };
+function strips(side, len) {
+  const n = Math.max(1, Math.round(len / 3)), Q = side === 'R' ? (a, b, c, d) => FL(a, b, c, d, 0) : (a, b, c, d) => FR(a, b, c, d, 0), on = isNight() === 2; let s = '';
+  for (let i = 0; i < n; i++) { const m = (i + .5) * len / n, a = m - .7, b = m + .7, at = side === 'R' ? (u, z) => [u, 0, z] : (u, z) => [0, u, z]; if (on) s += keep([[.15, 235], [.3, 205], [.45, 175], [.6, 145], [.75, 115], [.9, 85]].map(q => flat(P(at(a, 276), at(b, 276), at(Math.min(len, b + q[0]), q[1]), at(Math.max(0, a - q[0]), q[1])), '#fff3d4', .1)).join('')); s += face(Q(a - .06, b + .06, 284, 291), '#b9b0b8', { w: 2 }) + (on ? keep(face(Q(a, b, 274, 285), '#fffbe6', { w: 2 })) : face(Q(a, b, 274, 285), '#fbf6ee', { w: 2 })); }
+  return s;
+}
+function shell(w, d, o, flooring) {
+  const own = flooring || o.flooring; if (own) o = { ...o, floor: Floors.F[own].c };
   let f = '', s = face(FL(0, w, -24, 0, d), dk(o.floor, .16)) + face(FR(0, d, -24, 0, w), dk(o.floor, .32)); const k = dk(o.floor, .13);
-  if (o.tile) { for (let x = 0; x < w; x++) for (let y = 0; y < d; y++) if ((x + y) % 2) f += flat(FT(x, y, Math.min(x + 1, w), Math.min(y + 1, d)), o.tile); for (let x = 1; x < w; x++) f += line(L([x, 0, 0], [x, d, 0]), k, 1.4); for (let y = 1; y < d; y++) f += line(L([0, y, 0], [w, y, 0]), k, 1.4); }
+  if (own) f = Floors.draw(own, w, d);
+  else if (o.tile) { for (let x = 0; x < w; x++) for (let y = 0; y < d; y++) if ((x + y) % 2) f += flat(FT(x, y, Math.min(x + 1, w), Math.min(y + 1, d)), o.tile); for (let x = 1; x < w; x++) f += line(L([x, 0, 0], [x, d, 0]), k, 1.4); for (let y = 1; y < d; y++) f += line(L([0, y, 0], [w, y, 0]), k, 1.4); }
   else for (let i = 0; i < d * 2; i++) { if (i % 3 === 1) f += flat(FT(0, i / 2, w, i / 2 + .5), dk(o.floor, .05)); f += line(L([0, i / 2, 0], [w, i / 2, 0]), k, 1.6); for (let q = 0; q < 3; q++) { const x = (i * 1.7 + q * 3.1) % w; f += line(L([x, i / 2, 0], [x, i / 2 + .5, 0]), k, 1.6); } }
-  s += face(FT(0, 0, w, d), o.floor, { in: f + flat(FT(0, 0, .3, d), INK, .12) + flat(FT(0, 0, w, .22), INK, .08) });
+  s += face(FT(0, 0, w, d), o.floor, { in: f + flat(FT(0, 0, .3, d), INK, .12) + flat(FT(0, 0, w, .22), INK, .08) + (isNight() === 2 ? pool(w * .5, d * .5, Math.min(w, d) * 62) : '') });
+  if (o.open) return s + o.open(w, d);
   let a = '', b = ''; if (o.stripe) { for (let i = 1; i < d * 2; i += 2) a += flat(FR(i / 2, i / 2 + .5, 0, H, 0), dk(o.a, .05)); for (let i = 1; i < w * 2; i += 2) b += flat(FL(i / 2, i / 2 + .5, 0, H, 0), dk(o.b, .04)); }
   if (o.wall) { a += flat(FR(0, d, 0, o.wallH || 130, 0), o.wall) + line(L([0, 0, o.wallH || 130], [0, d, o.wallH || 130]), INK, 2); b += flat(FL(0, w, 0, o.wallH || 130, 0), lt(o.wall, .25)) + line(L([0, 0, o.wallH || 130], [w, 0, o.wallH || 130]), INK, 2); if (o.tiles) for (let z = 32; z < (o.wallH || 130); z += 32) { a += line(L([0, 0, z], [0, d, z]), dk(o.wall, .12), 1.4); b += line(L([0, 0, z], [w, 0, z]), dk(o.wall, .08), 1.4); } if (o.tiles) { for (let i = .5; i < d; i += .5) a += line(L([0, i, 0], [0, i, o.wallH || 130]), dk(o.wall, .12), 1.4); for (let i = .5; i < w; i += .5) b += line(L([i, 0, 0], [i, 0, o.wallH || 130]), dk(o.wall, .08), 1.4); } }
   a += flat(FR(0, d, 0, 13, 0), CREAM) + line(L([0, 0, 13], [0, d, 13]), INK, 1.8); b += flat(FL(0, w, 0, 13, 0), CREAM) + line(L([0, 0, 13], [w, 0, 13]), INK, 1.8);
   s += face(FR(0, d, 0, H, 0), o.a, { in: a }) + face(FL(0, w, 0, H, 0), o.b, { in: b });
   s += face(P([-.2, -.2, H], [w, -.2, H], [w, 0, H], [0, 0, H], [0, d, H], [-.2, d, H]), CREAM) + face(FL(-.2, 0, -24, H, d), dk(CREAM, .06)) + face(FR(-.2, 0, -24, H, w), dk(CREAM, .16));
-  const pane = q => face(q(-.1, -.1, .1, .1), CREAM) + face(q(0, 0, 0, 0), glass(false), { in: isNight() ? '' : q.view });
+  if (!o.dark) s += strips('L', d) + strips('R', w);
+  const pane = q => face(q(-.1, -.1, .1, .1), CREAM) + face(q(0, 0, 0, 0), isNight() ? '#4a5285' : glass(false), { in: isNight() ? q.stars : q.view });
   for (const [side, u1, u2, z1, z2, cur] of o.windows || []) {
     const at = side === 'R' ? (u, z) => [u, 0, z] : (u, z) => [0, u, z], q = (a1, b1, a2, b2) => P(at(u1 + a1, z1 + b1 * 90), at(u2 + a2, z1 + b1 * 90), at(u2 + a2, z2 + b2 * 90), at(u1 + a1, z2 + b2 * 90)), m = (u1 + u2) / 2;
     const c1 = iso(...at(u1 + .35, z1)), c2 = iso(...at(u2 - .3, z1)); q.view = `<ellipse cx="${c1[0]}" cy="${c1[1]}" rx="60" ry="34" fill="#a9c08a"/><ellipse cx="${c2[0]}" cy="${c2[1]}" rx="54" ry="40" fill="#8fae7c"/>` + flat(P(at(u1 + .15, z1), at(u1 + .45, z1), at(u1 + 1.05, z2), at(u1 + .75, z2)), '#ffffff', .35);
-    s += pane(q); const bars = L(at(m, z1), at(m, z2)) + L(at(u1, (z1 + z2) / 2), at(u2, (z1 + z2) / 2)); s += line(bars, INK, 7) + line(bars, CREAM, 3);
+    q.stars = [[.2, .75], [.36, .4], [.66, .82], [.82, .5], [.58, .25]].map(t => { const p = iso(...at(u1 + (u2 - u1) * t[0], z1 + (z2 - z1) * t[1])); return `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#fff6d0"/>`; }).join('');
+    s += isNight() ? keep(pane(q)) : pane(q); const bars = L(at(m, z1), at(m, z2)) + L(at(u1, (z1 + z2) / 2), at(u2, (z1 + z2) / 2)); s += line(bars, INK, 7) + line(bars, CREAM, 3);
     if (cur) { const cu = (x1, x2) => face(P(at(x1, z1 - 18), at(x2, z1 - 18), at(x2, z2 + 12), at(x1, z2 + 12)), cur, { w: 2.2, in: [.3, .6].map(t => line(L(at(x1 + (x2 - x1) * t, z1 - 18), at(x1 + (x2 - x1) * t, z2 + 12)), dk(cur, .15), 2)).join('') }); s += cu(u1 - .22, u1 + .22) + cu(u2 - .22, u2 + .22) + line(L(at(u1 - .35, z2 + 14), at(u2 + .35, z2 + 14)), INK, 7) + line(L(at(u1 - .35, z2 + 14), at(u2 + .35, z2 + 14)), '#96694a', 3); }
   }
   return s;
@@ -48,13 +60,13 @@ const ROOMS = {
 const move = (x, y, z, s) => `<g transform="translate(${Math.round((x - y) * 700) / 10} ${Math.round(((x + y) * 35 - z) * 10) / 10})">${s}</g>`;
 const size = i => { const a = Home.A[i[0]], f = i[3].flip; return a ? (f ? [a.d, a.w] : [a.w, a.d]) : [.4, .4]; };
 function draw(i, night) {
-  const [id, x, y, o] = i; if (id === 'person') return Town.run(() => person({ ...C.PRESETS[o.p], carry: false, bag: 'none' }, x + .2, y + .2, 0, { dir: o.dir }), night);
+  const [id, x, y, o] = i; if (id === 'person') return Town.run(() => person({ ...C.PRESETS[o.p], carry: false, bag: 'none', ...o.cfg }, x + .2, y + .2, 0, { dir: o.dir }), night);
   const art = (k, q) => `<g data-item="${k}">${Home.asset(k, { ...q, night, on: q.on && !(Home.A[k].group === 'Lights and decor' && !night) })}</g>`;
   return move(x, y, o.z || 0, art(id, o) + (o.top || []).map(t => move(t[1], t[2], t[3], art(t[0], t[4] || {}))).join(''));
 }
 function room(id, o = {}) {
-  const r = ROOMS[id], n = o.night, kind = i => { const a = Home.A[i[0]]; return i[3].air ? 3 : a && a.wall ? 0 : a && a.flat ? 1 : 2; };
-  let s = Town.run(() => shell(r.w, r.d, r.shell), n); for (const k of [0, 1]) s += r.items.filter(i => kind(i) === k).map(i => draw(i, n)).join('');
+  const r = ROOMS[id], n = o.night ? (r.shell.dark ? 1 : r.shell.open ? 3 : 2) : 0, kind = i => { const a = Home.A[i[0]]; return i[3].air ? 3 : a && a.wall ? 0 : a && a.flat ? 1 : 2; };
+  let s = Town.run(() => shell(r.w, r.d, r.shell, o.floor), n); for (const k of [0, 1]) s += r.items.filter(i => kind(i) === k).map(i => draw(i, n)).join('');
   const all = r.items.filter(i => kind(i) === 2).map(i => { const [w, d] = size(i); return { x0: i[1], y0: i[2], x1: i[1] + w, y1: i[2] + d, i }; }).sort((a, b) => a.x0 + a.y0 - b.x0 - b.y0);
   while (all.length) { let k = all.findIndex(p => !all.some(q => q !== p && ((q.x1 <= p.x0 + .1 && q.y0 < p.y1) || (q.y1 <= p.y0 + .1 && q.x0 < p.x1)))); if (k < 0) k = 0; s += draw(all.splice(k, 1)[0].i, n); }
   return s + r.items.filter(i => kind(i) === 3).map(i => draw(i, n)).join('');

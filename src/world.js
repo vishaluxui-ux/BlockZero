@@ -265,6 +265,6 @@ function gardenTop() {
 }
 def('garden', 'Garden park', 'Nature', 9, 7, 320, () => slab(9, 7, EARTH, GRASS, grassMarks(0, 0, 9, 7, 14)) + gardenTop() , { top: gardenTop });
 
-const api = { art: { ambulance, policeCar, sailboat, rowboat, ferry, bridge, palmArt, pine, rock, reeds, duck, lily, hut, parasol, towel, castle, beachBall, starfish, buoy, fish, whale, lighthouse, shore, coast, wavelets, grassMarks, smooth, ring, pathOf, stream, bank, flow, jetty, rnd, railL, railR, islandTop }, C: { GRASS, SAND, WET, SEA, SHOAL, DEEP, FOAM, EARTH } };
+const api = { art: { ambulance, policeCar, sailboat, rowboat, ferry, bridge, palmArt, pine, rock, reeds, duck, lily, hut, parasol, towel, castle, beachBall, starfish, buoy, fish, whale, lighthouse, shore, coast, wavelets, grassMarks, smooth, ring, pathOf, stream, bank, flow, jetty, rnd, railL, railR, islandTop, gableF, prism, fence, rim }, C: { GRASS, SAND, WET, SEA, SHOAL, DEEP, FOAM, EARTH } };
 if (node) module.exports = api; else root.World = api;
 })(typeof window !== 'undefined' ? window : globalThis);

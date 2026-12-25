@@ -326,9 +326,11 @@ for (const k in ROADS) def('road-' + k, ROADS[k][0], 'Roads', Z, Z, 20, ROADS[k]
 
 /* ================= output ================= */
 const GLOWS = new Set([GLOW, '#ffe7a8', '#ffe7a0', '#fff1c4']);
-const mul = h => { if (h.length === 4) h = '#' + [...h.slice(1)].map(c => c + c).join(''); if (GLOWS.has(h)) return h; const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), m = [.5, .5, .74]; return '#' + v.map((x, i) => Math.round(x * m[i] + [6, 6, 16][i]).toString(16).padStart(2, '0')).join(''); };
+const TINT = { 1: [.5, .5, .74, 6, 6, 16], 2: [1, .965, .89, 0, 0, 0], 3: [.7, .68, .8, 8, 6, 12] };
+const mul = h => { if (h.length === 4) h = '#' + [...h.slice(1)].map(c => c + c).join(''); if (GLOWS.has(h)) return h; const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), m = TINT[night]; return '#' + v.map((x, i) => Math.round(x * m[i] + m[i + 3]).toString(16).padStart(2, '0')).join(''); };
 const tint = s => { if (night) s = s.split('\u0001').map((q, i) => { if (!i) return q.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/g, mul); const depth = q.lastIndexOf('\u0002'); return depth < 0 ? q : q.slice(0, depth) + q.slice(depth).replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/g, mul); }).join(''); return s.replace(/[\u0001\u0002]/g, ''); };
-const run = (f, n) => { night = !!n; try { return tint(f()); } finally { night = false; } };
+/* n: 0 day, 1 evening outdoors, 2 a room with its lights on, 3 a garden with its lamps on */
+const run = (f, n) => { night = +n || 0; try { return tint(f()); } finally { night = false; } };
 const asset = (id, o = {}) => run(A[id].draw, o.night);
 const bounds = id => { const a = A[id], m = a.pad ? 40 : 90; return [600 - a.d * 70 - m, 330 - a.h - m, (a.w + a.d) * 70 + 2 * m, (a.w + a.d) * 35 + a.h + 2 * m]; };
 const svg = (id, o = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bounds(id).join(' ')}"${o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ''}>${asset(id, o)}</svg>`;

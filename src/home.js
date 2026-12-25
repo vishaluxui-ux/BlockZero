@@ -26,7 +26,7 @@ function soft(x, y, z, w, d, h, c, r = 9, o = {}) {
   const X = x + w, Y = y + d, Z = z + h, e = dk(c, .32);
   return form(rounded([[x, Y, z], [X, Y, z], [X, y, z], [X, y, Z], [x, y, Z], [x, Y, Z]], r), c, { w: 2.4, in: (o.li || '') + flat(P([X, Y, z - 9], [X, y, z - 9], [X, y, Z], [X, Y, Z]), dk(c, .16)) + (o.ri || '') + flat(P([x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]), lt(c, .32)) + (o.ti || '') + line(L([x, Y, Z], [X, Y, Z], [X, y, Z]) + L([X, Y, Z], [X, Y, z]), e, 1.8) });
 }
-const glow = (x, y, r) => keep(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#ffe7a0" opacity=".28"/>`);
+const glow = (x, y, r) => keep(`<radialGradient id="glow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient><circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="url(#glow)"/>`);
 const led = (x, y, z, on) => dot(...iso(x, y, z), 2.6, on ? '#8fd49b' : '#8d8790');
 const digits = (x, y, z, t, s, c = '#bfeee2') => keep(onL(x, y, z, `<text text-anchor="middle" font-family="'M PLUS Rounded 1c',sans-serif" font-weight="800" font-size="${s}" fill="${c}">${t}</text>`));
 
@@ -205,6 +205,6 @@ def('painting', 'Framed picture', 'Lights and decor', .9, .1, 75, [WOOD, WHITE, 
 const asset = (id, o = {}) => Town.run(() => { const a = A[id], s = a.draw({ c: o.c || a.colors[0], on: !!o.on, back: !!o.back }); return o.flip ? `<g transform="translate(1200 0) scale(-1 1)">${s}</g>` : s; }, o.night);
 const bounds = id => { const a = A[id], m = 46, u = a.wall ? 34 : 0; return [600 - a.d * 70 - m, 330 - a.h - m, (a.w + a.d) * 70 + 2 * m, (a.w + a.d) * 35 + a.h + 2 * m + u].map(r1); };
 const svg = (id, o = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bounds(id).join(' ')}"${o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ''}>${asset(id, o)}</svg>`;
-const api = { A, asset, bounds, svg, METALS, kit: { soft, rod, under, legs, F, S, knob } };
+const api = { A, asset, bounds, svg, METALS, kit: { soft, rod, under, legs, F, S, knob, glow } };
 if (node) module.exports = api; else root.Home = api;
 })(typeof window !== 'undefined' ? window : globalThis);
